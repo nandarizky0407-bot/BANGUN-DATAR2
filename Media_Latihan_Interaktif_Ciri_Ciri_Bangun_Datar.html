@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Latihan Interaktif — Ciri-Ciri Bangun Datar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Comic Sans MS','Comic Neue','Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#312e81 0%,#4f46e5 45%,#7c3aed 100%);min-height:100vh;color:#1e293b;-webkit-tap-highlight-color:transparent}
+.screen{max-width:880px;margin:0 auto;padding:clamp(12px,3vw,28px)}
+.hidden{display:none!important}
+.card{background:#fff;border-radius:22px;box-shadow:0 14px 44px rgba(0,0,0,.28);padding:clamp(18px,4vw,34px)}
+h1{color:#312e81;font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.2;margin:6px 0 8px}
+.kicker{color:#6366f1;font-weight:800;letter-spacing:2px;font-size:clamp(.75rem,2.5vw,.9rem)}
+.sub{color:#64748b;font-weight:700;font-size:clamp(.9rem,2.8vw,1.02rem)}
+.cover{text-align:center}
+.cover-emoji{font-size:clamp(2rem,6vw,3rem)}
+.form-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:20px 0;text-align:left}
+@media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.form-grid label.fld{display:flex;flex-direction:column;gap:6px;font-weight:800;color:#334155;font-size:.98rem}
+#inpName{width:100%;padding:13px 14px;border:3px solid #c7d2fe;border-radius:14px;font-size:1.05rem;font-family:inherit;font-weight:700;background:#f8fafc}
+input:focus{outline:none;border-color:#4f46e5;background:#fff}
+.tutor-box{background:#eff6ff;border:2px dashed #60a5fa;border-radius:14px;padding:12px 14px}
+.tutor-box>p{font-weight:800;color:#1d4ed8;font-size:.98rem;margin-bottom:8px}
+.tutor-box>p span{color:#64748b;font-weight:700;font-size:.85rem}
+.time-inputs{display:flex;gap:10px}
+.time-inputs label{flex:1;font-size:.85rem;font-weight:800;color:#475569;display:flex;flex-direction:column;gap:4px}
+.time-inputs input{width:100%;padding:10px 12px;border:3px solid #bfdbfe;border-radius:12px;font-size:1.05rem;font-family:inherit;font-weight:800;background:#fff}
+.rules{background:#f0fdf4;border:3px solid #86efac;border-radius:16px;padding:16px 18px;margin:4px 0 18px;text-align:left}
+.rules h2{color:#166534;font-size:1.15rem;margin-bottom:8px}
+.rules ol{padding-left:22px;display:grid;gap:7px;font-size:.97rem;line-height:1.55}
+.rules b{color:#166534}
+.err{color:#dc2626;font-weight:800;margin-bottom:10px;font-size:.95rem}
+.btn{border:none;border-radius:14px;padding:13px 20px;font-size:clamp(1rem,2.4vw,1.12rem);font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-primary{background:#4f46e5;color:#fff}
+.btn-green{background:#22c55e;color:#fff}
+.btn-amber{background:#f59e0b;color:#fff}
+.btn-ghost{background:#e2e8f0;color:#334155}
+.big{width:100%;font-size:clamp(1.08rem,3vw,1.28rem);padding:16px}
+.credit{color:#c7d2fe;font-size:.82rem;text-align:center;margin-top:14px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;position:sticky;top:0;z-index:100;background:rgba(23,20,68,.95);backdrop-filter:blur(6px);box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hud-left,.hud-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 13px;font-weight:800;font-size:.95rem;border:none;font-family:inherit;font-variant-numeric:tabular-nums}
+button.chip{cursor:pointer}
+#btnPlus{background:#16a34a}
+#btnPlus:disabled{opacity:.4;cursor:not-allowed}
+#hudTimer.warn{background:#d97706}
+#hudTimer.danger{background:#dc2626;animation:pulse 1s infinite}
+#hudDiamonds{background:rgba(253,224,71,.28);color:#fde047}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.pop{animation:pop .5s}
+.fly-d{position:fixed;font-size:30px;z-index:500;transition:transform .75s cubic-bezier(.45,-.25,.65,1),opacity .75s;pointer-events:none}
+.banner{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(239,68,68,.35);font-size:.97rem;font-weight:700}
+.banner-actions{display:flex;gap:8px;flex-wrap:wrap}
+.banner .btn{padding:8px 14px;font-size:.9rem}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qbadge{background:#4f46e5;color:#fff;font-weight:900;border-radius:999px;padding:7px 16px;font-size:1rem}
+.qcat{color:#64748b;font-weight:700;font-size:.88rem}
+.pbar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.pbar>div{height:100%;background:linear-gradient(90deg,#4f46e5,#a855f7);width:0%;transition:width .3s}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.dot{width:32px;height:32px;border-radius:10px;background:#e2e8f0;color:#475569;font-weight:800;font-size:.8rem;border:none;cursor:pointer;font-family:inherit}
+.dot.cur{outline:3px solid #4f46e5}
+.dot.ok{background:#22c55e;color:#fff}
+.dot.bad{background:#ef4444;color:#fff}
+.qtext{font-size:clamp(1.05rem,2.6vw,1.25rem);line-height:1.7;margin:14px 0 16px;font-weight:700;color:#1e293b;white-space:pre-line}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.single{grid-template-columns:1fr}
+@media(max-width:560px){.opts,.opts.single{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:3px solid #e2e8f0;border-radius:14px;background:#f8fafc;cursor:pointer;font-size:clamp(1rem,2.4vw,1.12rem);font-weight:800;text-align:left;width:100%;font-family:inherit;color:#1e293b;line-height:1.5}
+.opt .letter{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#4f46e5;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.opt .letter.box{border-radius:9px;background:#94a3b8;font-size:1.15rem}
+.opt.sel{border-color:#4f46e5;background:#eef2ff}
+.opt.sel .letter.box{background:#4f46e5;color:#fff}
+.opt.ok{border-color:#22c55e;background:#f0fdf4}
+.opt.ok .letter{background:#22c55e}
+.opt.ok .letter.box{background:#22c55e}
+.opt.bad{border-color:#ef4444;background:#fef2f2}
+.opt.bad .letter{background:#ef4444}
+.opt.bad .letter.box{background:#ef4444}
+.opt.reveal{border-color:#22c55e;border-style:dashed;background:#f0fdf4}
+.opt.reveal .letter,.opt.reveal .letter.box{background:#22c55e;color:#fff}
+.opt:disabled{cursor:default}
+.opt:not(:disabled):hover{border-color:#a5b4fc}
+.feedback{margin-top:14px;padding:12px 16px;border-radius:14px;font-size:1.02rem;font-weight:700;line-height:1.5}
+.fb-ok{background:#f0fdf4;border:2px solid #22c55e;color:#166534}
+.fb-bad{background:#fef2f2;border:2px solid #ef4444;color:#991b1b}
+.pembahasan{margin-top:12px;background:#fffbeb;border:2px solid #f59e0b;border-radius:16px;padding:12px 16px}
+.pv-toggle{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-weight:900;font-size:1.02rem;color:#92400e;cursor:pointer;padding:2px 0}
+.pv-math{background:#fef3c7;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:1rem}
+.pv-steps{margin:4px 0 8px 22px;display:grid;gap:4px;font-size:.97rem;line-height:1.55}
+.pv-tip{font-size:.9rem;color:#92400e;background:#fef3c7;border-radius:10px;padding:8px 12px;margin-top:6px;font-weight:700}
+.qactions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.qactions .btn{flex:1 1 150px}
+#btnFinish{margin-top:12px}
+.endlink{text-align:center;margin:14px 0}
+.endlink a{color:#c7d2fe;font-size:.9rem}
+.twrap{overflow-x:auto}
+table.recap{width:100%;border-collapse:collapse;min-width:560px;font-size:.92rem;margin-top:8px}
+.recap th{background:#1e3a8a;color:#fff;padding:9px 8px}
+.recap td{border-bottom:1px solid #e2e8f0;padding:8px;text-align:center;font-weight:700}
+.recap tr.ok td{background:#f0fdf4}
+.recap tr.bad td{background:#fef2f2}
+.recap tr.empty td{background:#fffbeb}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.stat{background:#f1f5f9;border-radius:16px;padding:14px 10px;text-align:center}
+.stat .v{font-size:clamp(1.25rem,4vw,1.7rem);font-weight:900;color:#4f46e5;line-height:1.2}
+.stat .l{font-size:.82rem;color:#64748b;font-weight:800;margin-top:4px}
+.hero{text-align:center}
+.hero .trophy{font-size:clamp(3rem,10vw,4.5rem)}
+.hero h2{font-size:clamp(1.4rem,5vw,2.1rem);color:#312e81;margin-top:4px}
+.tier{margin-top:10px;background:#eef2ff;color:#3730a3;border-radius:14px;padding:10px 14px;display:inline-block;font-weight:800;font-size:clamp(.95rem,2.8vw,1.08rem);line-height:1.5}
+.diamond-card{background:linear-gradient(135deg,#fbbf24,#f59e0b);border-radius:20px;padding:18px;color:#78350f;margin:8px 0;text-align:center;box-shadow:0 10px 30px rgba(245,158,11,.4)}
+.diamond-card h3{font-size:1.1rem;margin-bottom:10px}
+.d-row{display:flex;justify-content:space-between;background:rgba(255,255,255,.55);border-radius:12px;padding:9px 14px;margin:6px 0;font-weight:800;font-size:.98rem}
+.d-total{font-size:clamp(2.1rem,8vw,3rem);font-weight:900;margin:8px 0 4px;text-shadow:0 2px 0 rgba(255,255,255,.5)}
+.d-note{font-size:.88rem;font-weight:700;background:rgba(255,255,255,.5);border-radius:10px;padding:8px 12px;margin-top:8px;line-height:1.5}
+.sec-title{margin:20px 0 6px;color:#312e81;font-size:1.15rem}
+.kesimpulan{margin-top:16px}
+.kesimpulan h2{color:#312e81;font-size:clamp(1.1rem,3.4vw,1.35rem);margin-bottom:10px}
+.kesimpulan p{line-height:1.7;margin:8px 0;font-size:.98rem}
+.golden{margin:10px 0 10px 22px;display:grid;gap:8px;font-size:.98rem;line-height:1.6}
+.golden b{color:#4f46e5}
+.example{background:#eef2ff;border-left:6px solid #4f46e5;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:1rem;line-height:1.8;font-weight:700}
+.tipsbox{background:#f0fdf4;border-left:6px solid #22c55e;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:.96rem;line-height:1.7}
+.endbtns{margin-top:16px}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:600;display:flex;align-items:center;justify-content:center;padding:16px}
+.overlay .card{max-width:430px;width:100%;text-align:center}
+.overlay h3{color:#312e81;margin-bottom:8px;font-size:1.15rem}
+.overlay p{line-height:1.6;color:#475569;font-weight:600;font-size:.95rem}
+.overlay .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:300}
+.conf{position:absolute;top:-20px;display:block;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(680deg)}}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section id="scrCover" class="screen">
+  <div class="card cover">
+    <div class="cover-emoji">💎🔺⬜🔶⭕🎮</div>
+    <p class="kicker">MATEMATIKA SEKOLAH DASAR — GEOMETRI DASAR</p>
+    <h1>Latihan Ciri-Ciri Bangun Datar</h1>
+    <p class="sub">Media latihan interaktif bergamifikasi • 15 soal pilihan ganda + 15 soal pilihan ganda kompleks • Dapatkan diamond sebanyak mungkin! 💎</p>
+
+    <div class="form-grid">
+      <label class="fld">👤 Nama Siswa
+        <input id="inpName" type="text" placeholder="Tulis namamu di sini..." autocomplete="off">
+      </label>
+      <div class="tutor-box">
+        <p>🧑‍🏫 Pengaturan Waktu <span>(diisi tutor sebelum latihan)</span></p>
+        <div class="time-inputs">
+          <label>Menit <input id="inpMin" type="number" min="0" max="180" value="30" inputmode="numeric"></label>
+          <label>Detik <input id="inpSec" type="number" min="0" max="59" value="0" inputmode="numeric"></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <h2>📜 Aturan Bermain</h2>
+      <ol>
+        <li>Isi <b>namamu</b>, pastikan tutor sudah mengatur <b>waktu latihan</b>, lalu tekan <b>MULAI</b>. Timer langsung berjalan!</li>
+        <li><b>Soal 1–15 (Pilihan Ganda):</b> pilih <b>satu</b> jawaban a, b, c, atau d, lalu tekan <b>✅ Cek Jawaban</b>.</li>
+        <li><b>Soal 16–30 (Pilihan Ganda Kompleks):</b> <b>centang</b> semua pernyataan yang benar dengan <b>mengklik kotaknya</b> — jawaban benar <b>lebih dari satu</b>! Klik lagi untuk membatalkan centang.</li>
+        <li>Setiap soal yang dijawab <b>benar</b> kamu mendapat <b>1 💎 diamond</b>, dan <b>📖 pembahasan</b> terbuka untuk belajar.</li>
+        <li>Selesaikan <b>seluruh 30 soal</b> sebelum waktu habis → diamond-mu jadi <b>2× lipat</b>! Benar <b>semua</b> dan tepat waktu → <b>3× lipat</b>! (maksimal <b>90 💎</b>)</li>
+        <li>Tombol <b>⏱ +15 detik</b> hanya bisa dipakai <b>3 kali</b> — gunakan dengan bijak!</li>
+        <li>Ingat ciri bangun datar: <b>sisi, sudut, simetri lipat, dan simetri putar</b>.</li>
+      </ol>
+    </div>
+
+    <p id="coverErr" class="err hidden"></p>
+    <button id="btnStart" class="btn btn-green big">▶️ MULAI BERMAIN!</button>
+  </div>
+  <p class="credit">Sumber soal: Latihan Soal Ciri-Ciri Bangun Datar (Bagian A: Pilihan Ganda No. 1–15, Bagian B: Pilihan Ganda Kompleks No. 16–30, beserta kunci jawaban &amp; pembahasan)</p>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="scrQuiz" class="hidden">
+  <div class="hud">
+    <div class="hud-left">
+      <span class="chip" id="hudName">👤 Siswa</span>
+      <span class="chip" id="hudProg">Soal 1/30</span>
+    </div>
+    <div class="hud-right">
+      <span class="chip" id="hudDiamonds">💎 0</span>
+      <span class="chip" id="hudTimer">⏱ 30:00</span>
+      <button class="chip" id="btnPlus">⏱ +15 dtk (3)</button>
+      <button class="chip" id="btnMute" title="Suara nyala/mati">🔊</button>
+    </div>
+  </div>
+  <div class="screen">
+    <div id="bannerTimeUp" class="banner hidden">
+      <div>⏰ <b>Waktu habis!</b> Bonus 2×/3× hilang — kamu masih bisa lanjut untuk diamond biasa.</div>
+      <div class="banner-actions">
+        <button id="bPlus" class="btn btn-green">⏱ +15 dtk</button>
+        <button id="bEnd" class="btn btn-amber">🏁 Lihat Hasil</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="qtop">
+        <span class="qbadge" id="qNum">Soal 1</span>
+        <span class="qcat" id="qCat">Pilihan Ganda • Ciri-Ciri Bangun Datar</span>
+      </div>
+      <div class="pbar"><div id="pbarFill"></div></div>
+      <div class="dots" id="dots"></div>
+      <p class="qtext" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <div id="pembahasan" class="pembahasan hidden"></div>
+      <div class="qactions">
+        <button id="btnPrev" class="btn btn-ghost">⬅ Sebelumnya</button>
+        <button id="btnCheck" class="btn btn-primary" disabled>✅ Cek Jawaban</button>
+        <button id="btnNext" class="btn btn-green" disabled>Selanjutnya ➡</button>
+      </div>
+      <button id="btnFinish" class="btn btn-amber big hidden">🏁 SELESAI — Lihat Hasil &amp; Diamondku!</button>
+    </div>
+    <p class="endlink"><a href="#" id="lnkEnd">Akhiri latihan sekarang</a></p>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="scrResult" class="screen hidden"></section>
+
+<!-- Modal akhiri -->
+<div id="modalEnd" class="overlay hidden">
+  <div class="card">
+    <h3>⚠️ Akhiri latihan sekarang?</h3>
+    <p>Soal yang belum dijawab akan dianggap salah, dan bonus diamond 2×/3× tidak akan didapat.</p>
+    <div class="row">
+      <button id="mCancel" class="btn btn-ghost">Lanjut Kerjakan</button>
+      <button id="mYes" class="btn btn-amber">Ya, Akhiri</button>
+    </div>
+  </div>
+</div>
+
+<div id="confetti" class="confetti hidden"></div>
+
+<script>
+/* ===== DATA SOAL (dari PDF: Latihan Soal Ciri-Ciri Bangun Datar — 15 PG + 15 PGK) ===== */
+const QUESTIONS = [
+/* ===== BAGIAN A: PILIHAN GANDA (1-15) ===== */
+{type:"pg",
+ q:"Perhatikan ciri-ciri bangun datar berikut:\n• Memiliki 4 sisi yang sama panjang dan sisi-sisi yang berhadapan sejajar.\n• Memiliki 4 titik sudut yang semuanya membentuk sudut siku-siku (90°).\n• Memiliki 4 simetri lipat dan 4 simetri putar.\nBangun datar yang dimaksud adalah ....",
+ opts:["Belah ketupat","Persegi","Persegi panjang","Jajar genjang"], ans:1,
+ math:"Kunci: (b) Persegi — 4 sisi sama panjang, 4 sudut siku-siku (90°), 4 simetri lipat, dan 4 simetri putar.",
+ steps:["Persegi merupakan satu-satunya bangun segi empat dengan 4 sisi sama panjang, 4 sudut siku-siku (90°), serta 4 simetri lipat dan 4 simetri putar.","Belah ketupat juga 4 sisi sama panjang, tetapi sudutnya tidak siku-siku dan hanya 2 simetri lipat.","Jadi, jawaban yang tepat adalah (b) Persegi."]},
+{type:"pg",
+ q:"Sebuah bangun datar memiliki 3 sisi dan 3 titik sudut. Ketiga sisinya memiliki panjang yang sama dan ketiga sudutnya sama besar, yaitu masing-masing 60° (sudut lancip). Bangun tersebut juga memiliki 3 simetri lipat serta 3 simetri putar. Bangun datar tersebut adalah ....",
+ opts:["Segitiga sama kaki","Segitiga sembarang","Segitiga siku-siku","Segitiga sama sisi"], ans:3,
+ math:"Kunci: (d) Segitiga sama sisi — 3 sisi sama panjang, sudut 60°, 3 simetri lipat & 3 simetri putar.",
+ steps:["Segitiga sama sisi memiliki 3 sisi sama panjang, 3 titik sudut dengan besar masing-masing 60° (lancip), 3 simetri lipat, dan 3 simetri putar.","Jadi, jawaban yang tepat adalah (d) Segitiga sama sisi."]},
+{type:"pg",
+ q:"Aku adalah sebuah bangun datar segi empat. Aku memiliki 2 pasang sisi yang berhadapan sama panjang dan sejajar. Keempat sudutku berbentuk sudut siku-siku. Aku memiliki 2 simetri lipat dan 2 simetri putar. Siapakah aku?",
+ opts:["Persegi panjang","Jajar genjang","Layang-layang","Trapesium sama kaki"], ans:0,
+ math:"Kunci: (a) Persegi panjang — 2 pasang sisi sama panjang & sejajar, 4 sudut siku-siku, 2 simetri lipat & 2 simetri putar.",
+ steps:["Persegi panjang memiliki 2 pasang sisi berhadapan sama panjang dan sejajar, 4 sudut siku-siku, 2 simetri lipat, dan 2 simetri putar.","Jajar genjang punya sisi sejajar tetapi sudutnya tidak siku-siku dan 0 simetri lipat.","Jadi, jawaban yang tepat adalah (a) Persegi panjang."]},
+{type:"pg",
+ q:"Perhatikan sifat-sifat bangun datar berikut:\n• Memiliki 4 sisi, dengan sisi-sisi yang berhadapan sejajar dan sama panjang.\n• Memiliki 4 titik sudut, terdiri atas 2 sudut lancip dan 2 sudut tumpul yang berhadapan sama besar.\n• Tidak memiliki simetri lipat, tetapi memiliki 2 simetri putar.\nBangun datar yang memiliki sifat-sifat di atas adalah ....",
+ opts:["Belah ketupat","Persegi panjang","Jajar genjang","Trapesium siku-siku"], ans:2,
+ math:"Kunci: (c) Jajar genjang — 2 pasang sisi sejajar sama panjang, 2 lancip & 2 tumpul, 0 simetri lipat, 2 simetri putar.",
+ steps:["Jajar genjang memiliki 2 pasang sisi sejajar sama panjang, sudut berhadapan sama besar (2 lancip, 2 tumpul), 0 simetri lipat, dan 2 simetri putar.","Belah ketupat berbeda karena keempat sisinya sama panjang dan memiliki 2 simetri lipat.","Jadi, jawaban yang tepat adalah (c) Jajar genjang."]},
+{type:"pg",
+ q:"Suatu bangun datar memiliki 4 sisi yang sama panjang, tetapi sudut-sudutnya bukan sudut siku-siku (terdiri atas dua pasang sudut berhadapan sama besar, yaitu 2 sudut lancip dan 2 sudut tumpul). Bangun ini memiliki 2 simetri lipat dan 2 simetri putar. Bangun datar tersebut adalah ....",
+ opts:["Persegi","Belah ketupat","Layang-layang","Jajar genjang"], ans:1,
+ math:"Kunci: (b) Belah ketupat — 4 sisi sama panjang, sudut tidak siku-siku (2 lancip, 2 tumpul), 2 simetri lipat & 2 simetri putar.",
+ steps:["Belah ketupat memiliki 4 sisi sama panjang seperti persegi, namun sudutnya tidak siku-siku (2 lancip dan 2 tumpul) serta hanya memiliki 2 simetri lipat dan 2 simetri putar.","Jadi, jawaban yang tepat adalah (b) Belah ketupat."]},
+{type:"pg",
+ q:"Cermati ciri-ciri bangun datar di bawah ini:\n• Hanya memiliki 1 sisi lengkung yang tertutup dan tidak memiliki titik sudut.\n• Besar sudut seluruhnya adalah 360°.\n• Memiliki simetri lipat dan simetri putar yang jumlahnya tak terhingga.\nBangun datar yang sesuai dengan ciri-ciri tersebut adalah ....",
+ opts:["Segitiga sama sisi","Lingkaran","Persegi","Belah ketupat"], ans:1,
+ math:"Kunci: (b) Lingkaran — 1 sisi lengkung tertutup, 0 titik sudut, simetri lipat & putar tak terhingga.",
+ steps:["Lingkaran memiliki 1 sisi lengkung tertutup, 0 titik sudut, sudut putar penuh 360°, serta simetri lipat dan simetri putar tak terhingga.","Jadi, jawaban yang tepat adalah (b) Lingkaran."]},
+{type:"pg",
+ q:"Sebuah bangun datar memiliki 4 sisi dan 4 titik sudut. Bangun ini hanya memiliki tepat sepasang sisi yang sejajar. Bentuk sudut-sudutnya bermacam-macam (bisa memiliki dua sudut siku-siku, atau dua pasang sudut berdekatan sama besar, atau keempat sudutnya berbeda). Bangun datar yang dimaksud adalah ....",
+ opts:["Trapesium","Jajar genjang","Layang-layang","Belah ketupat"], ans:0,
+ math:"Kunci: (a) Trapesium — 4 sisi dengan tepat sepasang sisi yang saling sejajar.",
+ steps:["Ciri utama bangun datar trapesium adalah memiliki 4 sisi dengan tepat sepasang sisi yang saling sejajar.","Jajar genjang memiliki 2 pasang sisi sejajar, sedangkan belah ketupat dan layang-layang tidak memiliki sisi sejajar.","Jadi, jawaban yang tepat adalah (a) Trapesium."]},
+{type:"pg",
+ q:"Aku memiliki 4 sisi yang terdiri atas 2 pasang sisi berdekatan sama panjang. Aku juga memiliki 4 titik sudut dengan sepasang sudut yang berhadapan sama besar. Aku hanya mempunyai 1 simetri lipat dan 1 simetri putar. Bangun datar apakah aku?",
+ opts:["Belah ketupat","Persegi panjang","Layang-layang","Jajar genjang"], ans:2,
+ math:"Kunci: (c) Layang-layang — 2 pasang sisi berdekatan sama panjang, sepasang sudut berhadapan sama besar, 1 simetri lipat & 1 simetri putar.",
+ steps:["Layang-layang memiliki 2 pasang sisi berdekatan sama panjang, sepasang sudut berhadapan sama besar, 1 simetri lipat, dan 1 simetri putar.","Jadi, jawaban yang tepat adalah (c) Layang-layang."]},
+{type:"pg",
+ q:"Perhatikan ciri-ciri bangun datar berikut:\n• Memiliki 3 sisi, dengan dua sisi di antaranya memiliki panjang yang sama.\n• Memiliki 3 titik sudut, dengan dua sudut di bagian alasnya sama besar.\n• Memiliki 1 simetri lipat dan 1 simetri putar.\nBangun datar tersebut adalah ....",
+ opts:["Segitiga sama sisi","Segitiga sama kaki","Segitiga sembarang","Trapesium sama kaki"], ans:1,
+ math:"Kunci: (b) Segitiga sama kaki — 2 sisi sama panjang (kaki), 2 sudut alas sama besar, 1 simetri lipat & 1 simetri putar.",
+ steps:["Segitiga sama kaki memiliki 2 sisi sama panjang (kaki segitiga), 2 sudut alas sama besar, 1 simetri lipat, dan 1 simetri putar.","Jadi, jawaban yang tepat adalah (b) Segitiga sama kaki."]},
+{type:"pg",
+ q:"Sebuah bangun datar memiliki 3 sisi dan 3 titik sudut. Salah satu sudutnya membentuk sudut tegak lurus sebesar 90°, sedangkan dua sudut lainnya merupakan sudut lancip. Bangun datar yang dimaksud adalah ....",
+ opts:["Segitiga sama sisi","Persegi panjang","Segitiga siku-siku","Trapesium siku-siku"], ans:2,
+ math:"Kunci: (c) Segitiga siku-siku — salah satu sudutnya 90°, dua sudut lainnya lancip.",
+ steps:["Segitiga siku-siku memiliki 3 sisi dan 3 titik sudut dengan salah satu sudutnya membentuk sudut siku-siku (90°) dan dua sudut lainnya lancip.","Jadi, jawaban yang tepat adalah (c) Segitiga siku-siku."]},
+{type:"pg",
+ q:"Cermati ciri-ciri bangun datar berikut:\n• Memiliki 3 sisi yang ketiga panjangnya berbeda-beda.\n• Memiliki 3 titik sudut yang ketiganya memiliki besar sudut berbeda.\n• Tidak memiliki simetri lipat (0) dan hanya memiliki 1 simetri putar.\nBangun datar yang sesuai dengan pernyataan di atas adalah ....",
+ opts:["Segitiga sama kaki","Segitiga sembarang","Segitiga sama sisi","Jajar genjang"], ans:1,
+ math:"Kunci: (b) Segitiga sembarang — 3 sisi berbeda semua, 3 sudut berbeda semua, 0 simetri lipat, 1 simetri putar.",
+ steps:["Segitiga sembarang memiliki 3 sisi yang panjangnya berbeda semua, 3 sudut berbeda semua, 0 simetri lipat, dan 1 simetri putar.","Jadi, jawaban yang tepat adalah (b) Segitiga sembarang."]},
+{type:"pg",
+ q:"Suatu bangun segi empat memiliki tepat sepasang sisi sejajar yang tidak sama panjang, sedangkan sepasang sisi lainnya tidak sejajar tetapi sama panjang. Bangun ini memiliki dua pasang sudut bertetakkan yang sama besar, 1 simetri lipat, dan 1 simetri putar. Bangun tersebut adalah ....",
+ opts:["Layang-layang","Jajar genjang","Trapesium sama kaki","Trapesium siku-siku"], ans:2,
+ math:"Kunci: (c) Trapesium sama kaki — sepasang sisi sejajar, sepasang kaki sama panjang, 1 simetri lipat & 1 simetri putar.",
+ steps:["Trapesium sama kaki memiliki sepasang sisi sejajar, sepasang kaki sama panjang, dua pasang sudut bertetakkan sama besar, 1 simetri lipat, dan 1 simetri putar.","Jadi, jawaban yang tepat adalah (c) Trapesium sama kaki."]},
+{type:"pg",
+ q:"Aku memiliki 4 sisi dengan sepasang sisi sejajar dan 4 titik sudut. Dua di antara keempat sudutku berbentuk sudut siku-siku (90°), sedangkan dua sudut lainnya masing-masing lancip dan tumpul. Aku tidak memiliki simetri lipat dan hanya memiliki 1 simetri putar. Bangun apakah aku?",
+ opts:["Trapesium siku-siku","Persegi panjang","Jajar genjang","Segitiga siku-siku"], ans:0,
+ math:"Kunci: (a) Trapesium siku-siku — sepasang sisi sejajar, 2 sudut siku-siku, 0 simetri lipat, 1 simetri putar.",
+ steps:["Trapesium siku-siku memiliki sepasang sisi sejajar, 2 sudut siku-siku (90°), 1 sudut lancip, 1 sudut tumpul, 0 simetri lipat, dan 1 simetri putar.","Jadi, jawaban yang tepat adalah (a) Trapesium siku-siku."]},
+{type:"pg",
+ q:"Perhatikan ciri-ciri bangun datar berikut:\n• Merupakan bangun segi empat dengan 4 sisi yang sama panjang.\n• Diagonal-diagonalnya berpotongan tegak lurus dan membagi dua sama panjang.\n• Memiliki 2 simetri lipat dan 2 simetri putar (bukan 4).\nBangun datar yang dimaksud adalah ....",
+ opts:["Persegi","Belah ketupat","Layang-layang","Persegi panjang"], ans:1,
+ math:"Kunci: (b) Belah ketupat — 4 sisi sama panjang, diagonal berpotongan tegak lurus, hanya 2 simetri lipat & 2 simetri putar.",
+ steps:["Belah ketupat memiliki 4 sisi sama panjang dan diagonal berpotongan tegak lurus, namun hanya memiliki 2 simetri lipat dan 2 simetri putar.","Persegi memiliki 4 simetri lipat dan 4 simetri putar, sedangkan layang-layang sisi-sisinya tidak semua sama panjang.","Jadi, jawaban yang tepat adalah (b) Belah ketupat."]},
+{type:"pg",
+ q:"Sebuah bangun datar memiliki 3 sisi dan 3 titik sudut. Bangun ini memiliki 2 sisi yang sama panjang serta 1 sudut siku-siku (90°) dan 2 sudut lancip masing-masing 45°. Bangun ini memiliki 1 simetri lipat. Bangun datar tersebut adalah ....",
+ opts:["Segitiga sama sisi","Segitiga siku-siku sama kaki","Segitiga sembarang","Persegi"], ans:1,
+ math:"Kunci: (b) Segitiga siku-siku sama kaki — 1 sudut 90°, 2 sisi sama panjang, sudut lancip 45°, 1 simetri lipat.",
+ steps:["Segitiga siku-siku sama kaki memadukan sifat sudut siku-siku (90°) dan dua sisi sama panjang (sudut kaki masing-masing 45°), sehingga memiliki 1 simetri lipat.","Jadi, jawaban yang tepat adalah (b) Segitiga siku-siku sama kaki."]},
+/* ===== BAGIAN B: PILIHAN GANDA KOMPLEKS (16-30) — centang semua pernyataan yang benar ===== */
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Persegi!",
+ opts:["Memiliki 4 sisi yang seluruhnya sama panjang.","Memiliki 4 titik sudut yang masing-masing besarnya 90° (siku-siku).","Hanya memiliki 2 simetri lipat dan 2 simetri putar.","Memiliki 4 simetri lipat dan 4 simetri putar."], ans:[0,1,3],
+ math:"Jawaban benar: pernyataan 1, 2, dan 4.",
+ steps:["Persegi memiliki 4 sisi sama panjang, 4 sudut siku-siku (90°), serta 4 simetri lipat dan 4 simetri putar.","Pernyataan 3 salah: persegi bukan hanya 2 simetri lipat dan 2 simetri putar, melainkan 4."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Persegi Panjang!",
+ opts:["Memiliki 2 pasang sisi yang berhadapan sama panjang dan sejajar.","Memiliki 4 simetri lipat sesuai garis diagonal dan sumbu tengahnya.","Keempat titik sudutnya membentuk sudut siku-siku.","Memiliki 2 simetri lipat dan 2 simetri putar."], ans:[0,2,3],
+ math:"Jawaban benar: pernyataan 1, 3, dan 4.",
+ steps:["Persegi panjang memiliki 2 pasang sisi berhadapan sama panjang sejajar, 4 sudut siku-siku, serta 2 simetri lipat dan 2 simetri putar.","Pernyataan 2 salah: diagonal persegi panjang bukan garis simetri lipatnya, sehingga simetri lipatnya hanya 2 (bukan 4)."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Segitiga Sama Sisi!",
+ opts:["Memiliki 3 sisi yang sama panjang dan 3 titik sudut.","Ketiga sudutnya sama besar, yaitu masing-masing 60° (sudut lancip).","Memiliki 3 simetri lipat dan 3 simetri putar.","Salah satu sudutnya merupakan sudut siku-siku sebesar 90°."], ans:[0,1,2],
+ math:"Jawaban benar: pernyataan 1, 2, dan 3.",
+ steps:["Segitiga sama sisi memiliki 3 sisi sama panjang, 3 sudut masing-masing 60°, serta 3 simetri lipat dan 3 simetri putar.","Pernyataan 4 salah: segitiga sama sisi tidak memiliki sudut 90°, ketiga sudutnya 60° semua."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Segitiga Sama Kaki!",
+ opts:["Memiliki 3 sisi dengan dua sisi di antaranya sama panjang.","Memiliki 2 sudut yang sama besar pada bagian kakinya.","Memiliki 3 simetri lipat.","Memiliki 1 simetri lipat dan 1 simetri putar."], ans:[0,1,3],
+ math:"Jawaban benar: pernyataan 1, 2, dan 4.",
+ steps:["Segitiga sama kaki memiliki 2 sisi sama panjang, 2 sudut kaki sama besar, 1 simetri lipat, dan 1 simetri putar.","Pernyataan 3 salah: segitiga sama kaki hanya memiliki 1 simetri lipat, bukan 3 (yang 3 simetri lipat adalah segitiga sama sisi)."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Segitiga Siku-Siku (non-sama kaki)!",
+ opts:["Memiliki 3 sisi dan 3 titik sudut.","Memiliki 1 sudut siku-siku (90°) dan 2 sudut lancip.","Memiliki 2 sudut tumpul yang sama besar.","Memiliki 1 simetri putar dan tidak memiliki simetri lipat (0)."], ans:[0,1,3],
+ math:"Jawaban benar: pernyataan 1, 2, dan 4.",
+ steps:["Segitiga siku-siku non-sama kaki memiliki 3 sisi, 1 sudut 90°, 2 sudut lancip, 0 simetri lipat, dan 1 simetri putar.","Pernyataan 3 salah: segitiga tidak mungkin memiliki sudut tumpul jika ada sudut siku-siku, karena jumlah sudutnya hanya 180°."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Segitiga Sembarang!",
+ opts:["Ketiga sisinya memiliki panjang yang tidak sama.","Ketiga titik sudutnya memiliki besar sudut yang berbeda-beda.","Memiliki 1 simetri lipat.","Tidak memiliki simetri lipat (0) dan hanya memiliki 1 simetri putar."], ans:[0,1,3],
+ math:"Jawaban benar: pernyataan 1, 2, dan 4.",
+ steps:["Segitiga sembarang memiliki 3 sisi berbeda panjang, 3 sudut berbeda besar, 0 simetri lipat, dan 1 simetri putar.","Pernyataan 3 salah: segitiga sembarang tidak memiliki simetri lipat sama sekali."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Jajar Genjang!",
+ opts:["Memiliki 2 pasang sisi berhadapan yang sejajar dan sama panjang.","Memiliki 2 sudut lancip dan 2 sudut tumpul (sudut berhadapan sama besar).","Tidak memiliki simetri lipat (0), tetapi memiliki 2 simetri putar.","Keempat sudutnya berbentuk sudut siku-siku."], ans:[0,1,2],
+ math:"Jawaban benar: pernyataan 1, 2, dan 3.",
+ steps:["Jajar genjang memiliki 2 pasang sisi sejajar sama panjang, 2 sudut lancip dan 2 sudut tumpul, 0 simetri lipat, serta 2 simetri putar.","Pernyataan 4 salah: sudut jajar genjang tidak siku-siku (yang keempat sudutnya siku-siku adalah persegi dan persegi panjang)."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Belah Ketupat!",
+ opts:["Memiliki 4 sisi yang sama panjang.","Sudut-sudut yang berhadapan sama besar (2 sudut lancip dan 2 sudut tumpul).","Memiliki 2 simetri lipat dan 2 simetri putar.","Memiliki 4 simetri lipat dan 4 simetri putar."], ans:[0,1,2],
+ math:"Jawaban benar: pernyataan 1, 2, dan 3.",
+ steps:["Belah ketupat memiliki 4 sisi sama panjang, sudut berhadapan sama besar (2 lancip, 2 tumpul), serta 2 simetri lipat dan 2 simetri putar.","Pernyataan 4 salah: yang memiliki 4 simetri lipat dan 4 simetri putar adalah persegi, bukan belah ketupat."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Layang-Layang!",
+ opts:["Memiliki 2 pasang sisi yang berdekatan sama panjang.","Memiliki sepasang sudut yang berhadapan sama besar.","Memiliki 1 simetri lipat dan 1 simetri putar.","Memiliki 2 simetri lipat yang saling tegak lurus."], ans:[0,1,2],
+ math:"Jawaban benar: pernyataan 1, 2, dan 3.",
+ steps:["Layang-layang memiliki 2 pasang sisi berdekatan sama panjang, sepasang sudut berhadapan sama besar, 1 simetri lipat, dan 1 simetri putar.","Pernyataan 4 salah: layang-layang hanya memiliki 1 simetri lipat, bukan 2."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Trapesium Sama Kaki!",
+ opts:["Memiliki tepat sepasang sisi yang sejajar.","Memiliki sepasang sisi tidak sejajar yang sama panjang (kaki trapesium).","Memiliki 1 simetri lipat dan 1 simetri putar.","Memiliki 2 simetri lipat dan 2 simetri putar."], ans:[0,1,2],
+ math:"Jawaban benar: pernyataan 1, 2, dan 3.",
+ steps:["Trapesium sama kaki memiliki sepasang sisi sejajar, sepasang sisi miring sama panjang, 1 simetri lipat, dan 1 simetri putar.","Pernyataan 4 salah: trapesium sama kaki hanya memiliki 1 simetri lipat."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Trapesium Siku-Siku!",
+ opts:["Memiliki 4 sisi dan 4 titik sudut.","Memiliki tepat 2 sudut siku-siku (90°), 1 sudut lancip, dan 1 sudut tumpul.","Tidak memiliki simetri lipat (0) dan hanya memiliki 1 simetri putar.","Memiliki 1 simetri lipat vertikal."], ans:[0,1,2],
+ math:"Jawaban benar: pernyataan 1, 2, dan 3.",
+ steps:["Trapesium siku-siku memiliki 4 sisi, 2 sudut siku-siku, 1 sudut lancip, 1 sudut tumpul, 0 simetri lipat, dan 1 simetri putar.","Pernyataan 4 salah: trapesium siku-siku tidak memiliki simetri lipat."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri yang benar untuk bangun datar Lingkaran!",
+ opts:["Memiliki 1 sisi lengkung tertutup.","Tidak memiliki titik sudut (0 titik sudut).","Memiliki simetri lipat dan simetri putar tak terhingga.","Memiliki 4 titik sudut lengkung dan 4 simetri lipat."], ans:[0,1,2],
+ math:"Jawaban benar: pernyataan 1, 2, dan 3.",
+ steps:["Lingkaran memiliki 1 sisi lengkung, 0 titik sudut, serta simetri lipat dan simetri putar tak terhingga.","Pernyataan 4 salah: lingkaran tidak memiliki titik sudut."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri persamaan antara Persegi dan Belah Ketupat!",
+ opts:["Keduanya memiliki 4 sisi yang sama panjang.","Keduanya memiliki 4 titik sudut.","Keduanya selalu memiliki 4 sudut siku-siku.","Sisi-sisi yang berhadapan pada kedua bangun tersebut sejajar."], ans:[0,1,3],
+ math:"Jawaban benar: pernyataan 1, 2, dan 4.",
+ steps:["Persegi dan belah ketupat sama-sama memiliki 4 sisi sama panjang, 4 titik sudut, dan sisi berhadapan sejajar.","Pernyataan 3 salah: hanya persegi yang selalu bersudut siku-siku; sudut belah ketupat 2 lancip dan 2 tumpul."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada ciri-ciri persamaan antara Persegi Panjang dan Jajar Genjang!",
+ opts:["Keduanya memiliki 2 pasang sisi berhadapan yang sama panjang dan sejajar.","Keduanya memiliki 4 titik sudut.","Keduanya memiliki 2 simetri putar.","Keduanya memiliki 2 simetri lipat."], ans:[0,1,2],
+ math:"Jawaban benar: pernyataan 1, 2, dan 3.",
+ steps:["Persegi panjang dan jajar genjang memiliki 2 pasang sisi berhadapan sama panjang sejajar, 4 titik sudut, dan 2 simetri putar.","Pernyataan 4 salah: jajar genjang memiliki 0 simetri lipat (hanya persegi panjang yang memiliki 2 simetri lipat)."]},
+{type:"pgk",
+ q:"Berilah tanda centang (✓) pada pernyataan yang benar mengenai Simetri Lipat dan Simetri Putar Bangun Datar berikut!",
+ opts:["Jajar genjang dan trapesium siku-siku sama-sama tidak memiliki simetri lipat (0).","Layang-layang dan trapesium sama kaki sama-sama memiliki 1 simetri lipat.","Belah ketupat memiliki 4 simetri lipat seperti persegi.","Segitiga sama sisi memiliki 3 simetri lipat dan 3 simetri putar."], ans:[0,1,3],
+ math:"Jawaban benar: pernyataan 1, 2, dan 4.",
+ steps:["Jajar genjang dan trapesium siku-siku memiliki 0 simetri lipat; layang-layang dan trapesium sama kaki memiliki 1 simetri lipat; segitiga sama sisi memiliki 3 simetri lipat dan 3 simetri putar.","Pernyataan 3 salah: belah ketupat hanya memiliki 2 simetri lipat, bukan 4 seperti persegi."]}
+];
+
+/* ===== STATE & LOGIKA PERMAINAN ===== */
+const $ = s => document.querySelector(s);
+const LETTERS = "abcd";
+const TOTAL = QUESTIONS.length;
+const S = {name:"", totalSec:1800, remain:1800, endTs:0, startTs:0, timerId:null,
+  cur:0, answers:[], checked:new Array(TOTAL).fill(false),
+  correct:new Array(TOTAL).fill(false), qTimes:new Array(TOTAL).fill(0),
+  diamonds:0, plusUses:3, timeUp:false, finished:false, muted:false};
+let segStart = null;
+
+/* ---------- util ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmt(sec){const m=Math.floor(sec/60),s=sec%60;return m+":"+String(s).padStart(2,"0");}
+function fmtDur(sec){sec=Math.round(sec);const m=Math.floor(sec/60),s=sec%60;return m>0?m+" m "+s+" dtk":s+" dtk";}
+function allChecked(){return S.checked.every(Boolean);}
+function fmtList(arr){return "Pernyataan "+arr.map(i=>i+1).join(", ");}
+function fmtAns(Q,a){
+  if(Q.type==="pg") return "("+LETTERS[a]+") "+Q.opts[a];
+  return fmtList([...a].sort((x,y)=>x-y));
+}
+function resetAnswers(){S.answers=QUESTIONS.map(Q=>Q.type==="pgk"?[]:null);}
+
+/* ---------- suara ---------- */
+let AC=null;
+function beep(f,d,t,g,when){
+  if(S.muted) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(),v=AC.createGain();
+    o.type=t||"sine"; o.frequency.value=f;
+    o.connect(v); v.connect(AC.destination);
+    const st=AC.currentTime+(when||0);
+    v.gain.setValueAtTime(g||0.07,st);
+    v.gain.exponentialRampToValueAtTime(0.0001,st+d);
+    o.start(st); o.stop(st+d);
+  }catch(e){}
+}
+function sndClick(){beep(620,0.05,"triangle",0.04);}
+function sndCorrect(){beep(523,0.12);beep(659,0.12,"sine",0.07,0.1);beep(784,0.2,"sine",0.07,0.2);}
+function sndWrong(){beep(200,0.3,"square",0.05);}
+function sndTimeUp(){beep(440,0.25,"square",0.06);beep(330,0.3,"square",0.06,0.25);beep(220,0.4,"square",0.06,0.5);}
+function sndFinish(){[523,659,784,1047].forEach((f,i)=>beep(f,0.18,"sine",0.08,i*0.15));}
+
+/* ---------- animasi diamond ---------- */
+function flyDiamonds(n){
+  n=n||5;
+  const c=$("#hudDiamonds"), cr=c.getBoundingClientRect();
+  for(let i=0;i<n;i++){
+    const d=document.createElement("span");
+    d.className="fly-d"; d.textContent="💎";
+    document.body.appendChild(d);
+    const sx=window.innerWidth/2+(Math.random()*180-90), sy=window.innerHeight*0.55;
+    d.style.left=sx+"px"; d.style.top=sy+"px";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      d.style.transform="translate("+(cr.left+cr.width/2-sx)+"px,"+(cr.top+cr.height/2-sy)+"px) scale(.45)";
+      d.style.opacity="0";
+    }));
+    setTimeout(()=>d.remove(),900);
+  }
+  setTimeout(()=>{c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop");},650);
+}
+function confetti(n){
+  const c=$("#confetti"); c.classList.remove("hidden"); c.innerHTML="";
+  const colors=["#fbbf24","#f472b6","#4ade80","#60a5fa","#a78bfa","#f87171","#fde047"];
+  for(let i=0;i<n;i++){
+    const s=document.createElement("i"); s.className="conf";
+    s.style.left=Math.random()*100+"vw";
+    s.style.background=colors[i%colors.length];
+    s.style.width=s.style.height=(6+Math.random()*8)+"px";
+    if(Math.random()<0.4) s.style.borderRadius="50%";
+    s.style.animationDuration=(2.4+Math.random()*2.2)+"s";
+    s.style.animationDelay=(Math.random()*1.2)+"s";
+    c.appendChild(s);
+  }
+  setTimeout(()=>{c.classList.add("hidden"); c.innerHTML="";},6500);
+}
+
+/* ---------- timer ---------- */
+function tick(){
+  const r=Math.max(0,Math.round((S.endTs-Date.now())/1000));
+  S.remain=r;
+  const t=$("#hudTimer");
+  t.textContent="⏱ "+fmt(r);
+  t.classList.toggle("warn", r>60 && r<=Math.max(30,S.totalSec*0.25));
+  t.classList.toggle("danger", r<=60);
+  if(r>60) t.classList.remove("warn");
+  if(r<=0){
+    if(!S.timeUp){
+      S.timeUp=true;
+      $("#bannerTimeUp").classList.remove("hidden");
+      sndTimeUp();
+    }
+  } else if(S.timeUp){
+    S.timeUp=false;
+    $("#bannerTimeUp").classList.add("hidden");
+  }
+}
+function startTimer(){
+  S.endTs=Date.now()+S.totalSec*1000;
+  S.startTs=Date.now();
+  S.timerId=setInterval(tick,250);
+  tick();
+}
+function updatePlusChip(){
+  $("#btnPlus").textContent="⏱ +15 dtk ("+S.plusUses+")";
+  $("#btnPlus").disabled=S.plusUses<=0;
+  const bp=$("#bPlus");
+  if(bp){bp.textContent="⏱ +15 dtk ("+S.plusUses+")"; bp.disabled=S.plusUses<=0;}
+}
+function addTime(){
+  if(S.plusUses<=0) return;
+  S.plusUses--;
+  S.endTs+=15000;
+  S.timeUp=false;
+  $("#bannerTimeUp").classList.add("hidden");
+  updatePlusChip();
+  const t=$("#hudTimer");
+  t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop");
+  sndClick(); tick();
+}
+
+/* ---------- waktu per soal ---------- */
+function startSeg(){ if(!S.checked[S.cur]) segStart=Date.now(); }
+function stopSeg(){
+  if(segStart!=null && !S.checked[S.cur]){
+    S.qTimes[S.cur]+=(Date.now()-segStart)/1000;
+    segStart=null;
+  }
+}
+
+/* ---------- navigasi ---------- */
+function firstUnchecked(){const i=S.checked.indexOf(false);return i===-1?TOTAL:i;}
+function goto(i){
+  if(i<0||i>=TOTAL) return;
+  stopSeg(); S.cur=i; renderQuestion(); startSeg();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- render soal ---------- */
+function renderQuestion(){
+  const Q=QUESTIONS[S.cur], checked=S.checked[S.cur];
+  $("#qNum").textContent="Soal "+(S.cur+1);
+  $("#hudProg").textContent="Soal "+(S.cur+1)+"/"+TOTAL;
+  $("#hudDiamonds").textContent="💎 "+S.diamonds;
+  $("#qCat").textContent = Q.type==="pgk" ? "Pilihan Ganda Kompleks • Ciri-Ciri Bangun Datar" : "Pilihan Ganda • Ciri-Ciri Bangun Datar";
+  $("#qText").textContent=Q.q;
+  const oe=$("#opts");
+  oe.className = Q.type==="pgk" ? "opts single" : "opts";
+  oe.innerHTML="";
+  Q.opts.forEach((txt,i)=>{
+    const b=document.createElement("button");
+    const isSel = Q.type==="pgk" ? S.answers[S.cur].includes(i) : S.answers[S.cur]===i;
+    let cls="opt";
+    if(!checked && isSel) cls+=" sel";
+    if(checked && Q.type==="pg"){
+      if(i===Q.ans) cls+=" ok";
+      if(S.answers[S.cur]===i && i!==Q.ans) cls+=" bad";
+    }
+    if(checked && Q.type==="pgk"){
+      const inKey=Q.ans.includes(i);
+      if(inKey) cls+= isSel ? " ok" : " reveal";
+      else if(isSel) cls+=" bad";
+    }
+    b.className=cls;
+    let inner;
+    if(Q.type==="pg"){
+      inner='<span class="letter">'+LETTERS[i]+'</span><span>'+esc(txt)+'</span>';
+    }else{
+      const showCheck = isSel || (checked && Q.ans.includes(i));
+      inner='<span class="letter box">'+(showCheck?"✓":"")+'</span><span>'+esc(txt)+'</span>';
+    }
+    b.innerHTML=inner;
+    b.disabled=checked;
+    b.onclick=()=>pick(i);
+    oe.appendChild(b);
+  });
+  const fb=$("#feedback"), pv=$("#pembahasan");
+  if(checked){
+    const ok=S.correct[S.cur];
+    fb.className="feedback "+(ok?"fb-ok":"fb-bad");
+    if(Q.type==="pg"){
+      fb.innerHTML= ok
+        ? "🎉 <b>Benar!</b> Hebat, kamu mendapat +1 💎 diamond!"
+        : "❌ <b>Belum tepat.</b> Jawaban yang benar: <b>"+esc(fmtAns(Q,Q.ans))+"</b>";
+    }else{
+      fb.innerHTML= ok
+        ? "🎉 <b>Benar!</b> Semua centanganmu tepat — kamu mendapat +1 💎 diamond!"
+        : "❌ <b>Belum tepat.</b> Jawaban yang benar: <b>"+esc(fmtAns(Q,Q.ans))+"</b> (periksa kembali kotak berupa garis putus-putus hijau)";
+    }
+    fb.classList.remove("hidden");
+    pv.innerHTML='<button class="pv-toggle" id="pvT">📖 Pembahasan ▾</button>'+
+      '<div id="pvB"><p class="pv-math">🔑 <b>'+esc(Q.math)+'</b></p>'+
+      '<ol class="pv-steps">'+Q.steps.map(s=>"<li>"+s+"</li>").join("")+"</ol>"+
+      '<p class="pv-tip">💡 Ingat: bedakan bangun datar lewat sisi, sudut, simetri lipat, dan simetri putar!</p></div>';
+    pv.classList.remove("hidden");
+    $("#pvT").onclick=()=>{
+      const b=$("#pvB");
+      b.classList.toggle("hidden");
+      $("#pvT").textContent=b.classList.contains("hidden")?"📖 Pembahasan ▸":"📖 Pembahasan ▾";
+    };
+  } else {
+    fb.className="feedback hidden"; fb.innerHTML="";
+    pv.className="pembahasan hidden"; pv.innerHTML="";
+  }
+  $("#btnPrev").disabled = S.cur===0;
+  const hasSel = Q.type==="pgk" ? S.answers[S.cur].length>0 : S.answers[S.cur]!=null;
+  $("#btnCheck").disabled = checked || !hasSel;
+  $("#btnCheck").textContent = checked ? "✔ Sudah Dicek" : "✅ Cek Jawaban";
+  $("#btnNext").disabled = !checked;
+  $("#btnNext").textContent = S.cur===TOTAL-1 ? "🏁 Lihat Hasil" : "Selanjutnya ➡";
+  $("#btnFinish").classList.toggle("hidden", !allChecked());
+  const cnt=S.checked.filter(Boolean).length;
+  $("#pbarFill").style.width=(cnt/TOTAL*100)+"%";
+  document.querySelectorAll(".dot").forEach((d,idx)=>{
+    d.className="dot"+(idx===S.cur?" cur":"")+(S.checked[idx]?(S.correct[idx]?" ok":" bad"):"");
+  });
+}
+function pick(i){
+  if(S.checked[S.cur]) return;
+  const Q=QUESTIONS[S.cur];
+  if(Q.type==="pgk"){
+    const a=S.answers[S.cur];
+    const pos=a.indexOf(i);
+    if(pos===-1) a.push(i); else a.splice(pos,1);
+  } else {
+    S.answers[S.cur]=i;
+  }
+  sndClick();
+  renderQuestion();
+}
+function doCheck(){
+  if(S.checked[S.cur]) return;
+  const Q=QUESTIONS[S.cur];
+  const hasSel = Q.type==="pgk" ? S.answers[S.cur].length>0 : S.answers[S.cur]!=null;
+  if(!hasSel) return;
+  if(segStart!=null){S.qTimes[S.cur]+=(Date.now()-segStart)/1000; segStart=null;}
+  S.checked[S.cur]=true;
+  let ok;
+  if(Q.type==="pgk"){
+    const sel=[...S.answers[S.cur]].sort((x,y)=>x-y);
+    const key=[...Q.ans].sort((x,y)=>x-y);
+    ok = sel.length===key.length && sel.every((v,j)=>v===key[j]);
+  } else {
+    ok = S.answers[S.cur]===Q.ans;
+  }
+  S.correct[S.cur]=ok;
+  if(ok){
+    S.diamonds++;
+    $("#hudDiamonds").textContent="💎 "+S.diamonds;
+    flyDiamonds(); sndCorrect();
+  } else { sndWrong(); }
+  renderQuestion();
+}
+
+/* ---------- hasil ---------- */
+function finish(){
+  if(S.finished) return;
+  S.finished=true;
+  stopSeg(); clearInterval(S.timerId);
+  const remain=Math.max(0,Math.round((S.endTs-Date.now())/1000));
+  const elapsed=Math.round((Date.now()-S.startTs)/1000);
+  const ac=allChecked();
+  const allCorrect=ac&&S.correct.every(Boolean);
+  const inTime=ac&&remain>0;
+  const mult=inTime?(allCorrect?3:2):1;
+  const total=S.diamonds*mult;
+  sndFinish();
+  renderResults({remain:remain,elapsed:elapsed,allChecked:ac,allCorrect:allCorrect,inTime:inTime,mult:mult,total:total});
+  $("#scrQuiz").classList.add("hidden");
+  $("#scrResult").classList.remove("hidden");
+  window.scrollTo(0,0);
+  if(mult>=2) confetti(mult===3?150:90);
+}
+function renderResults(R){
+  const name=esc(S.name);
+  const nCorrect=S.correct.filter(Boolean).length;
+  const nChecked=S.checked.filter(Boolean).length;
+  const nWrong=nChecked-nCorrect;
+  const nEmpty=TOTAL-nChecked;
+  let sum=0; S.qTimes.forEach((t,i)=>{if(S.checked[i]) sum+=t;});
+  const avg=nChecked?sum/nChecked:0;
+  let tier,multNote;
+  if(R.mult===3){
+    tier="🌟🌟🌟 LUAR BIASA! Semua soal benar dan tepat waktu — diamond-mu 3× lipat!";
+    multNote="Kamu menyelesaikan seluruh "+TOTAL+" soal dengan benar sebelum waktu habis. Sesuai aturan bermain, perolehan diamond-mu dilipatgandakan menjadi 3× lipat!";
+  } else if(R.mult===2){
+    tier="🌟🌟 HEBAT! Kamu menyelesaikan semua soal tepat waktu — diamond-mu 2× lipat!";
+    multNote="Kamu menyelesaikan seluruh "+TOTAL+" soal sebelum waktu habis, tetapi belum semuanya benar. Perolehan diamond-mu dilipatgandakan menjadi 2× lipat!";
+  } else if(R.allChecked){
+    tier="🌟 BAGUS! Kamu menyelesaikan semua soal. Coba lebih cepat untuk meraih bonus 2×/3×!";
+    multNote="Bonus kelipatan hanya diberikan jika seluruh soal diselesaikan sebelum waktu habis. Waktu sudah habis saat latihan diakhiri, jadi bonus tidak didapat. Tetap semangat berlatih!";
+  } else {
+    tier="💪 SEMANGAT! Ayo jawab semua soal sebelum waktu habis untuk meraih bonus diamond.";
+    multNote="Bonus 2×/3× hanya diberikan jika seluruh "+TOTAL+" soal diselesaikan sebelum waktu yang ditentukan habis. Jawaban benar tetap menghasilkan diamond biasa.";
+  }
+  const rows=QUESTIONS.map((Q,i)=>{
+    let jwb="—",hasil="⏳ Belum",cls="empty",wk="—";
+    if(S.checked[i]){
+      jwb=fmtAns(Q,S.answers[i]);
+      hasil=S.correct[i]?"✅ Benar":"❌ Salah";
+      cls=S.correct[i]?"ok":"bad";
+      wk=S.qTimes[i].toFixed(1).replace(".",",")+" dtk";
+    }
+    return '<tr class="'+cls+'"><td>'+(i+1)+'</td><td>'+esc(jwb)+'</td><td>'+esc(fmtAns(Q,Q.ans))+'</td><td>'+hasil+'</td><td>'+wk+'</td></tr>';
+  }).join("");
+  $("#scrResult").innerHTML=
+  '<div class="card">'+
+    '<div class="hero">'+
+      '<div class="trophy">🏆</div>'+
+      '<h2>Latihan Selesai — '+name+'!</h2>'+
+      '<div class="tier">'+tier+'</div>'+
+    '</div>'+
+    '<div class="stats">'+
+      '<div class="stat"><div class="v" style="color:#16a34a">'+nCorrect+'</div><div class="l">✅ Jawaban Benar</div></div>'+
+      '<div class="stat"><div class="v" style="color:#dc2626">'+nWrong+'</div><div class="l">❌ Jawaban Salah</div></div>'+
+      (nEmpty?'<div class="stat"><div class="v" style="color:#d97706">'+nEmpty+'</div><div class="l">⏳ Belum Dijawab</div></div>':"")+
+      '<div class="stat"><div class="v">'+fmtDur(R.elapsed)+'</div><div class="l">⏱ Total Waktu</div></div>'+
+      '<div class="stat"><div class="v">'+(nChecked?avg.toFixed(1).replace(".",",")+" dtk":"—")+'</div><div class="l">📊 Rata-rata Waktu per Soal</div></div>'+
+      '<div class="stat"><div class="v">'+(R.remain>0?fmt(R.remain):"0:00")+'</div><div class="l">'+(R.remain>0?"⏳ Sisa Waktu":"⏰ Waktu Habis")+'</div></div>'+
+    '</div>'+
+    '<div class="diamond-card">'+
+      '<h3>💎 Perolehan Diamond</h3>'+
+      '<div class="d-row"><span>Jawaban benar</span><b>'+S.diamonds+' 💎</b></div>'+
+      '<div class="d-row"><span>Kelipatan bonus</span><b>× '+R.mult+'</b></div>'+
+      '<div class="d-total">'+R.total+' 💎</div>'+
+      '<p class="d-note">'+multNote+'</p>'+
+    '</div>'+
+    '<h3 class="sec-title">📋 Hasil Pengerjaan Siswa</h3>'+
+    '<div class="twrap"><table class="recap"><thead><tr><th>No</th><th>Jawabanmu</th><th>Kunci</th><th>Hasil</th><th>Waktu Pengerjaan</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  '</div>'+
+  '<div class="card kesimpulan">'+
+    '<h2>📘 Kesimpulan Materi: Ciri-Ciri Bangun Datar</h2>'+
+    '<p>Ciri-ciri bangun datar ditentukan oleh <b>empat hal</b>: banyaknya <b>sisi</b> dan panjangnya, banyaknya <b>titik sudut</b> dan jenis sudutnya (siku-siku, lancip, tumpul), serta jumlah <b>simetri lipat</b> dan <b>simetri putar</b>-nya. Ringkasan ciri-ciri setiap bangun yang telah dilatih:</p>'+
+    '<ol class="golden">'+
+      '<li><b>Persegi:</b> 4 sisi sama panjang, 4 sudut siku-siku (90°), 4 simetri lipat, 4 simetri putar.</li>'+
+      '<li><b>Persegi panjang:</b> 2 pasang sisi berhadapan sama panjang dan sejajar, 4 sudut siku-siku, 2 simetri lipat, 2 simetri putar.</li>'+
+      '<li><b>Jajar genjang:</b> 2 pasang sisi sejajar sama panjang, 2 sudut lancip dan 2 tumpul, 0 simetri lipat, 2 simetri putar.</li>'+
+      '<li><b>Belah ketupat:</b> 4 sisi sama panjang, sudut berhadapan sama besar (2 lancip, 2 tumpul), 2 simetri lipat, 2 simetri putar.</li>'+
+      '<li><b>Layang-layang:</b> 2 pasang sisi berdekatan sama panjang, sepasang sudut berhadapan sama besar, 1 simetri lipat, 1 simetri putar.</li>'+
+      '<li><b>Trapesium:</b> tepat sepasang sisi sejajar. <b>Trapesium sama kaki</b> memiliki kaki sama panjang dengan 1 simetri lipat dan 1 simetri putar; <b>trapesium siku-siku</b> memiliki 2 sudut siku-siku dengan 0 simetri lipat dan 1 simetri putar.</li>'+
+      '<li><b>Segitiga sama sisi:</b> 3 sisi sama panjang, ketiga sudut 60° (lancip), 3 simetri lipat, 3 simetri putar.</li>'+
+      '<li><b>Segitiga sama kaki:</b> 2 sisi sama panjang, 2 sudut alas sama besar, 1 simetri lipat, 1 simetri putar.</li>'+
+      '<li><b>Segitiga siku-siku:</b> 1 sudut 90° dan 2 sudut lancip; jika non-sama kaki tidak memiliki simetri lipat (0 simetri lipat, 1 simetri putar), sedangkan <b>siku-siku sama kaki</b> (sudut lancip 45°) memiliki 1 simetri lipat.</li>'+
+      '<li><b>Segitiga sembarang:</b> ketiga sisi dan ketiga sudutnya berbeda semua, 0 simetri lipat, 1 simetri putar.</li>'+
+      '<li><b>Lingkaran:</b> 1 sisi lengkung tertutup, tidak memiliki titik sudut, serta memiliki simetri lipat dan simetri putar tak terhingga.</li>'+
+    '</ol>'+
+    '<div class="example">✏️ <b>Contoh membedakan bangun:</b><br>Persegi vs Belah Ketupat — sama-sama memiliki <b>4 sisi sama panjang</b>. Tetapi persegi keempat sudutnya <b>siku-siku (90°)</b> dengan <b>4 simetri lipat</b>, sedangkan belah ketupat sudutnya <b>2 lancip dan 2 tumpul</b> dengan hanya <b>2 simetri lipat</b>.</div>'+
+    '<div class="tipsbox"><b>💡 Tips menjawab soal ciri-ciri bangun datar:</b> baca pernyataan satu per satu, tandai ciri yang kamu ketahui (sisi, sudut, simetri lipat, simetri putar), lalu cocokkan dengan bangun yang paling sesuai. Pada pilihan ganda kompleks, centang hanya pernyataan yang benar-benar tepat — satu centangan salah pun membuat jawaban dianggap belum tepat. Rajinlah menggambar bangunnya untuk membantu membayangkan ciri-cirinya! 💪</div>'+
+  '</div>'+
+  '<div class="endbtns"><button class="btn btn-primary big" onclick="location.reload()">🔄 Ulangi Latihan</button></div>';
+}
+
+/* ---------- inisialisasi & event ---------- */
+function init(){
+  resetAnswers();
+  const dc=$("#dots"); dc.innerHTML="";
+  QUESTIONS.forEach((_,i)=>{
+    const d=document.createElement("button");
+    d.className="dot"; d.textContent=i+1;
+    d.title="Soal "+(i+1);
+    d.onclick=()=>{ if(i<=firstUnchecked()) goto(i); };
+    dc.appendChild(d);
+  });
+  renderQuestion(); startTimer(); startSeg();
+}
+function showCoverErr(msg){
+  const e=$("#coverErr");
+  if(msg){e.textContent=msg; e.classList.remove("hidden");}
+  else e.classList.add("hidden");
+}
+$("#btnStart").addEventListener("click",()=>{
+  const name=$("#inpName").value.trim();
+  const m=parseInt($("#inpMin").value,10)||0;
+  const s=parseInt($("#inpSec").value,10)||0;
+  let total=m*60+s;
+  if(!name){showCoverErr("Isi dulu namamu, ya! 😊"); return;}
+  if(total<30){showCoverErr("Waktu latihan minimal 30 detik. Pastikan kolom waktu sudah diisi tutor."); return;}
+  total=Math.min(total,10800);
+  showCoverErr("");
+  S.name=name; S.totalSec=total; S.remain=total;
+  $("#hudName").textContent="👤 "+name;
+  $("#hudTimer").textContent="⏱ "+fmt(total);
+  updatePlusChip();
+  init();
+  $("#scrCover").classList.add("hidden");
+  $("#scrQuiz").classList.remove("hidden");
+  window.scrollTo(0,0);
+});
+$("#inpName").addEventListener("keydown",e=>{if(e.key==="Enter") $("#btnStart").click();});
+$("#inpSec").addEventListener("keydown",e=>{if(e.key==="Enter") $("#btnStart").click();});
+$("#inpMin").addEventListener("keydown",e=>{if(e.key==="Enter") $("#btnStart").click();});
+$("#btnPrev").addEventListener("click",()=>{sndClick(); goto(S.cur-1);});
+$("#btnNext").addEventListener("click",()=>{
+  if(!S.checked[S.cur]) return;
+  if(S.cur===TOTAL-1) finish(); else {sndClick(); goto(S.cur+1);}
+});
+$("#btnCheck").addEventListener("click",doCheck);
+$("#btnFinish").addEventListener("click",finish);
+$("#btnPlus").addEventListener("click",addTime);
+$("#bPlus").addEventListener("click",addTime);
+$("#bEnd").addEventListener("click",finish);
+$("#btnMute").addEventListener("click",()=>{
+  S.muted=!S.muted;
+  $("#btnMute").textContent=S.muted?"🔇":"🔊";
+});
+$("#lnkEnd").addEventListener("click",e=>{e.preventDefault(); $("#modalEnd").classList.remove("hidden");});
+$("#mCancel").addEventListener("click",()=>$("#modalEnd").classList.add("hidden"));
+$("#mYes").addEventListener("click",()=>{$("#modalEnd").classList.add("hidden"); finish();});
+
+</script>
+</body>
+</html>
