@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Latihan TKA Matematika SMP — Luas dan Keliling Bangun Datar (Paket 2)</title>
+<style>
+:root{
+  --blue:#1e5aa8; --blue-d:#123a6d; --blue-l:#eaf1fb;
+  --green:#1f9d61; --green-l:#e6f6ee;
+  --red:#d64550; --red-l:#fdeaea;
+  --amber:#e8930c; --purple:#7c4dbc; --purple-l:#f1e9fb;
+  --ink:#22314a; --mut:#64748b; --line:#dbe4f0;
+  --bg:#eef3fa; --card:#fff; --rad:14px;
+  --shadow:0 2px 10px rgba(18,58,109,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+#app{max-width:900px;margin:0 auto;padding:16px 14px 46px}
+.hidden{display:none!important}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:18px;margin:14px 0}
+h1,h2,h3,h4{margin:0 0 8px;line-height:1.3}
+p{margin:0 0 8px}
+button{font-family:inherit;touch-action:manipulation}
+/* ---------- figure bangun datar ---------- */
+.qfig{margin:12px auto 2px;display:flex;justify-content:center}
+.qfig svg{max-width:min(320px,86%);height:auto;background:#f7fafd;border:1px solid var(--line);border-radius:12px;padding:10px}
+/* ---------- fractions ---------- */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 3px;font-size:.82em;font-weight:600}
+.frac .ftop{padding:0 5px 2px}
+.frac .fbot{border-top:1.6px solid currentColor;padding:2px 5px 0}
+/* ---------- cover ---------- */
+.cover-hero{background:linear-gradient(135deg,#0f3260,#1e5aa8 55%,#2e7cd0);border-radius:18px;color:#fff;padding:28px 22px;text-align:center;box-shadow:var(--shadow)}
+.cover-hero .kicker{letter-spacing:.14em;font-weight:800;font-size:clamp(.66rem,2.4vw,.8rem);opacity:.92;text-transform:uppercase}
+.cover-hero h1{font-size:clamp(1.35rem,4.6vw,2.05rem);margin:8px 0 4px}
+.cover-hero p.sub{margin:8px auto 0;max-width:600px;opacity:.94;font-size:clamp(.85rem,3vw,.95rem)}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.meta-chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:600}
+.field{margin-bottom:16px}
+.field>label{display:block;font-weight:800;margin:0 0 7px;font-size:.95rem}
+.field .hint{font-size:.8rem;color:var(--mut);margin-top:6px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.25rem;font-weight:800;color:var(--blue);cursor:pointer}
+.stepper button:active{transform:scale(.94)}
+.stepper .stval{min-width:76px;text-align:center;font-weight:800;font-size:1.1rem;background:var(--blue-l);border-radius:10px;padding:9px 10px}
+input[type=text],input[type=number]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid rgba(30,90,168,.35);border-color:var(--blue)}
+.name-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.chip-btn{padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:.85rem;color:var(--blue);font-weight:700}
+.chip-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.howto{background:var(--blue-l);border:1px solid #c6d9f2;border-radius:12px;padding:14px 16px}
+.howto ol{margin:6px 0 0;padding-left:20px}
+.howto li{margin:7px 0;font-size:.9rem}
+.howto b{color:var(--blue-d)}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;border:none;font-weight:800;font-size:1rem;cursor:pointer;transition:.15s;color:var(--ink)}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#174a8e}
+.btn-big{font-size:1.1rem;padding:15px 28px;width:100%}
+.btn-outline{background:#fff;border:1.6px solid var(--blue);color:var(--blue)}
+.btn-outline:hover{background:var(--blue-l)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#b93540}
+.btn-ghost{background:#eef2f8;border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{background:#e2e9f3}
+.btn:active{transform:scale(.98)}
+/* ---------- quiz header ---------- */
+.qz-top{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#0f3260,#1e5aa8);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 3px 12px rgba(15,50,96,.28);border-radius:0 0 16px 16px}
+.qz-top .who .nm{font-weight:800;font-size:1.05rem}
+.qz-top .who .rl{font-size:.74rem;opacity:.85}
+.timer-wrap{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.timer-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:6px 14px;text-align:center}
+.timer-box .tlabel{font-size:.62rem;letter-spacing:.12em;opacity:.85;font-weight:700}
+.timer-box .tval{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:1.35rem;line-height:1.05}
+.timer-box.danger{background:rgba(214,69,80,.4);border-color:#ffb4ba;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.72}}
+.btn-plus1{background:var(--amber);color:#fff;border:none;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:.88rem;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.btn-plus1:hover{background:#c67d06}
+.btn-plus1:active{transform:scale(.94)}
+/* ---------- question ---------- */
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.badge{padding:4px 12px;border-radius:999px;font-size:.73rem;font-weight:800}
+.b-pg{background:var(--blue-l);color:var(--blue)}
+.b-bs{background:var(--green-l);color:var(--green)}
+.b-pgk{background:var(--purple-l);color:var(--purple)}
+.b-bag{background:#eef2f8;color:var(--mut);border:1px solid var(--line)}
+.b-status{margin-left:auto;font-size:.78rem;font-weight:800;color:var(--mut)}
+.b-status.done{color:var(--green)}
+.qnum{font-size:.78rem;font-weight:800;color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
+.qtext{font-size:1.05rem;margin:4px 0 6px}
+.qhint{font-size:.82rem;color:var(--mut);margin:0 0 10px;font-style:italic}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1.6px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;margin:9px 0;font-size:1rem;transition:.12s;color:var(--ink)}
+.opt:hover{border-color:var(--blue);background:#f6f9fe}
+.opt .ltr{flex:0 0 30px;height:30px;border-radius:50%;background:#eef2f8;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--blue);font-size:.9rem}
+.opt .otxt{flex:1}
+.opt.sel{border-color:var(--blue);background:var(--blue-l);box-shadow:0 0 0 2px rgba(30,90,168,.18)}
+.opt.sel .ltr{background:var(--blue);color:#fff}
+.bs-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+.bs-row .st-lab{flex:0 0 auto;width:27px;height:27px;border-radius:8px;background:var(--blue-l);color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.bs-row .st-txt{flex:1 1 230px;font-size:.98rem}
+.bs-btns{display:flex;gap:8px}
+.bs-btn{padding:9px 18px;border-radius:10px;border:1.6px solid var(--line);background:#fff;font-weight:800;cursor:pointer;color:var(--mut);font-size:.9rem}
+.bs-btn:hover{border-color:var(--blue)}
+.bs-btn.sel-true{background:var(--green);border-color:var(--green);color:#fff}
+.bs-btn.sel-false{background:var(--red);border-color:var(--red);color:#fff}
+.pgk-row{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1.6px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;margin:9px 0;font-size:1rem;color:var(--ink);transition:.12s}
+.pgk-row:hover{border-color:var(--purple);background:#faf7fe}
+.pgk-row .ck{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid #b9c6da;display:flex;align-items:center;justify-content:center;color:transparent;font-weight:900;margin-top:2px;font-size:.95rem}
+.pgk-row.sel{border-color:var(--purple);background:var(--purple-l);box-shadow:0 0 0 2px rgba(124,77,188,.15)}
+.pgk-row.sel .ck{background:var(--purple);border-color:var(--purple);color:#fff}
+.pgk-row .st-txt{flex:1}
+/* ---------- navigator ---------- */
+.navrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.navrow .btn{flex:1 1 180px}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.ng{height:42px;border-radius:10px;border:1.5px solid var(--line);background:#f4f7fb;font-weight:800;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.ng:hover{border-color:var(--blue)}
+.ng.ans{background:var(--green);border-color:var(--green);color:#fff}
+.ng.ok{background:var(--green);border-color:var(--green);color:#fff}
+.ng.bad{background:var(--red);border-color:var(--red);color:#fff}
+.ng.skip{background:#cfd8e6;border-color:#b6c2d4;color:#41506b}
+.ng.cur{outline:3px solid var(--blue);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:.76rem;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.prog{font-size:.85rem;font-weight:800;color:var(--blue-d);margin-bottom:10px}
+.actrow{display:flex;gap:10px;flex-wrap:wrap}
+.actrow .btn{flex:1 1 210px}
+/* ---------- analysis ---------- */
+.score-card{text-align:center}
+.an-title{font-size:1.15rem;font-weight:800}
+.an-sub{font-size:.85rem;color:var(--mut)}
+.score-flex{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:12px 0}
+.donut{width:150px;height:150px;flex:0 0 auto}
+.donut .bgc{fill:none;stroke:#e3ebf6;stroke-width:13}
+.donut .fgc{fill:none;stroke:var(--blue);stroke-width:13;stroke-linecap:round}
+.donut text{font-weight:800;fill:var(--ink)}
+.score-big .lab{font-size:.76rem;color:var(--mut);font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.score-big .num{font-size:clamp(2.7rem,9vw,3.7rem);font-weight:900;color:var(--blue);line-height:1.05}
+.score-formula{font-size:.88rem;color:var(--ink);background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:8px 14px;display:inline-block;margin-top:4px}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
+.stat{flex:1 1 130px;border-radius:12px;padding:12px;text-align:center;max-width:220px}
+.stat .n{font-size:1.5rem;font-weight:900;line-height:1.1}
+.stat .t{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.st-g{background:var(--green-l);color:var(--green)}
+.st-r{background:var(--red-l);color:var(--red)}
+.st-s{background:#eef2f8;color:var(--mut)}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.qchip{width:42px;height:38px;border-radius:9px;border:none;font-weight:800;cursor:pointer;font-size:.9rem;transition:.12s}
+.qchip:hover{transform:translateY(-2px)}
+.qchip.g{background:var(--green);color:#fff}
+.qchip.r{background:var(--red);color:#fff}
+.qchip.s{background:#cfd8e6;color:#41506b}
+.empty-note{font-size:.85rem;color:var(--mut);font-style:italic}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.tb{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+.tb th{background:var(--blue-d);color:#fff;padding:9px 10px;text-align:left;font-size:.82rem}
+.tb td{border:1px solid var(--line);padding:9px 10px}
+.tb tr:nth-child(even) td{background:#f7fafd}
+.tb .best td{background:#fff8e3!important;font-weight:700}
+.bar{height:10px;background:#e3ebf6;border-radius:999px;overflow:hidden;min-width:110px}
+.bar-fill{height:100%;background:var(--blue);border-radius:999px}
+.pemb{background:var(--blue-l);border:1px solid #c6d9f2;border-left:5px solid var(--blue);border-radius:10px;padding:12px 15px;margin-top:16px;text-align:left}
+.pemb h4{color:var(--blue);margin-bottom:6px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.pemb p{margin:0;font-size:.95rem}
+/* ---------- review ---------- */
+.rev-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.rev-top .tt{font-weight:800;font-size:1.02rem}
+.mark{font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+.mk-key{background:var(--blue-l);color:var(--blue);border:1px solid #b8d0ef}
+.mk-good{background:var(--green);color:#fff}
+.mk-bad{background:var(--red);color:#fff}
+.opt.good{border-color:var(--green);background:var(--green-l)}
+.opt.bad{border-color:var(--red);background:var(--red-l)}
+.opt.keymark{border-style:dashed;border-color:var(--blue);background:var(--blue-l)}
+.bs-row.good{border-color:var(--green);background:var(--green-l)}
+.bs-row.bad{border-color:var(--red);background:var(--red-l)}
+.pgk-row.good{border-color:var(--green);background:var(--green-l)}
+.pgk-row.bad{border-color:var(--red);background:var(--red-l)}
+.pgk-row.miss{border-style:dashed;border-color:var(--blue);background:var(--blue-l)}
+.pgk-row.miss .ck{border-color:var(--blue);color:var(--blue)}
+.rev-ans{margin-top:6px}
+.result-banner{border-radius:12px;padding:10px 14px;font-weight:800;margin-bottom:12px;font-size:.92rem}
+.rb-good{background:var(--green-l);color:var(--green);border:1px solid #b5e3cb}
+.rb-bad{background:var(--red-l);color:var(--red);border:1px solid #f3c2c6}
+.rb-skip{background:#eef2f8;color:var(--mut);border:1px solid var(--line)}
+/* ---------- modal & toast ---------- */
+#modal-back{position:fixed;inset:0;background:rgba(15,30,55,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.28);text-align:center}
+.modal h3{margin-bottom:8px}
+.modal .warn{background:var(--amber-l);border:1px solid #f2d19b;border-radius:10px;padding:9px 12px;font-size:.88rem;color:#8a5a06;margin-top:10px}
+.modal .mbtns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+.modal .mbtns .btn{flex:1 1 150px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#132a4d;color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:120;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- resume card ---------- */
+.resume-card{border:2px dashed var(--blue);background:var(--blue-l);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.resume-card .rt{flex:1 1 260px;font-size:.9rem}
+.resume-card .rt b{color:var(--blue-d)}
+.resume-card .btn{flex:0 0 auto}
+@media(max-width:640px){
+  #app{padding:10px 10px 34px}
+  .card{padding:14px}
+  .actrow .btn,.navrow .btn{flex:1 1 100%}
+  .qz-top{border-radius:0;padding:8px 10px}
+  .timer-box .tval{font-size:1.12rem}
+  .bs-btns{flex:1 1 100%}
+  .bs-btn{flex:1}
+  .b-status{margin-left:0;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ COVER ============ -->
+  <section id="screen-cover">
+    <div class="cover-hero">
+      <div class="kicker">Tes Kemampuan Akademik (TKA) &bull; Matematika SMP &bull; Paket 2</div>
+      <h1>Media Latihan Interaktif<br>Luas &amp; Keliling Bangun Datar — Paket 2</h1>
+      <p class="sub">Paket 2 — 30 soal luas dan keliling bangun datar (langsung, bergambar, dan cerita) beserta analisis hasil dan pembahasan lengkap di akhir latihan.</p>
+      <div class="meta-chips">
+        <span>📝 10 Pilihan Ganda</span>
+        <span>✅ 10 Benar / Salah</span>
+        <span>☑️ 10 Pilihan Ganda Kompleks</span>
+        <span>⏱ Timer + tombol +1 menit</span>
+      </div>
+    </div>
+
+    <div id="resume-card" class="resume-card hidden" style="margin-top:16px">
+      <div class="rt" id="resume-text"></div>
+      <button class="btn btn-primary" data-act="resume">Lanjutkan Sesi</button>
+      <button class="btn btn-ghost" data-act="discard">Hapus &amp; Mulai Baru</button>
+    </div>
+
+    <div class="card">
+      <h2>🐧 Data Peserta &amp; Waktu</h2>
+      <div class="field">
+        <label>Jumlah siswa yang akan berlatih (1–4)</label>
+        <div class="stepper">
+          <button type="button" data-act="stuMinus" aria-label="Kurangi jumlah siswa">−</button>
+          <div class="stval" id="stu-val">1 siswa</div>
+          <button type="button" data-act="stuPlus" aria-label="Tambah jumlah siswa">+</button>
+        </div>
+        <div class="hint">Klik − / + untuk mengatur jumlah siswa. Setiap siswa mengerjakan soal yang sama secara bergantian di perangkat ini.</div>
+      </div>
+      <div class="field">
+        <label>Nama siswa</label>
+        <div class="name-grid" id="name-wrap"></div>
+      </div>
+      <div class="field" style="margin-bottom:4px">
+        <label>Waktu mengerjakan (menit)</label>
+        <input type="number" id="dur-input" min="1" max="300" value="45" inputmode="numeric">
+        <div class="presets">
+          <button type="button" class="chip-btn" data-act="preset" data-min="30">30 menit</button>
+          <button type="button" class="chip-btn on" data-act="preset" data-min="45">45 menit</button>
+          <button type="button" class="chip-btn" data-act="preset" data-min="60">60 menit</button>
+          <button type="button" class="chip-btn" data-act="preset" data-min="90">90 menit</button>
+        </div>
+        <div class="hint">Waktu berjalan mundur saat latihan dimulai. Jika waktu kurang, gunakan tombol <b>+1 Menit</b> di layar soal — bisa diklik berkali-kali.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📖 Cara Penggunaan</h2>
+      <div class="howto">
+        <ol>
+          <li>Atur <b>jumlah siswa (1–4)</b> lalu tulis <b>nama setiap siswa</b>.</li>
+          <li>Tentukan <b>waktu mengerjakan</b> dalam menit.</li>
+          <li>Klik tombol <b>Mulai Latihan</b>. Soal muncul satu per satu, dimulai dari siswa pertama.</li>
+          <li>Jawab dengan <b>menekan opsi jawaban</b>: pilihan ganda cukup pilih satu (A–D); soal benar/salah pilih <b>Benar</b> atau <b>Salah</b> di setiap pernyataan; pilihan ganda kompleks <b>centang semua pernyataan yang benar</b> (jawaban benar dapat 2, 3, atau 4 pernyataan) — klik lagi untuk membatalkan centang.</li>
+          <li>Gunakan tombol <b>← Sebelumnya / Berikutnya →</b> atau <b>petak nomor soal</b> untuk berpindah soal.</li>
+          <li>Klik <b>Simpan Jawaban</b> agar jawaban tersimpan di perangkat (jawaban juga tersimpan otomatis setiap kali kamu memilih). Jika halaman tertutup, sesi dapat dilanjutkan.</li>
+          <li>Jika waktu hampir habis, klik <b>+1 Menit</b> (boleh berkali-kali). Klik <b>Akhiri Ujian</b> bila sudah selesai; waktu habis akan mengakhiri ujian secara otomatis.</li>
+          <li>Setelah ujian berakhir, muncul <b>analisis hasil</b>: skor, daftar soal benar, soal salah, dan yang tidak dijawab. Klik nomor soal untuk melihat <b>pembahasan</b>, lalu lanjut ke siswa berikutnya.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <button class="btn btn-primary btn-big" data-act="start">🚀 Mulai Latihan</button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="qz-top">
+      <div class="who">
+        <div class="nm" id="who-nm"></div>
+        <div class="rl" id="who-role"></div>
+      </div>
+      <div class="timer-wrap">
+        <div class="timer-box" id="timer-box">
+          <div class="tlabel">SISA WAKTU</div>
+          <div class="tval" id="timer-val">45:00</div>
+        </div>
+        <button class="btn-plus1" data-act="plusMinute">⏱ +1 Menit</button>
+      </div>
+    </div>
+    <div id="quiz-body"></div>
+  </section>
+
+  <!-- ============ ANALYSIS ============ -->
+  <section id="screen-analysis" class="hidden">
+    <div id="analysis-body"></div>
+  </section>
+
+  <!-- ============ REVIEW / PEMBAHASAN ============ -->
+  <section id="screen-review" class="hidden">
+    <div id="review-body"></div>
+  </section>
+
+  <!-- ============ RECAP ============ -->
+  <section id="screen-recap" class="hidden">
+    <div id="recap-body"></div>
+  </section>
+
+</div>
+<div id="toast"></div>
+<div id="modal-back" class="hidden"><div class="modal" id="modal-box"></div></div>
+<script>
+'use strict';
+/* ================= GAMBAR BANGUN DATAR (SVG inline) — Paket 2 ================= */
+const T = 'font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#22314a"';
+const FIG3 = `<svg width="240" height="150" viewBox="0 0 240 150" role="img" aria-label="Persegi dengan sisi 17 cm">
+<rect x="65" y="15" width="110" height="110" fill="#dbe9fb" stroke="#1e5aa8" stroke-width="2"/>
+<text ${T} x="120" y="145" text-anchor="middle">s = 17 cm</text></svg>`;
+const FIG4 = `<svg width="260" height="150" viewBox="0 0 260 150" role="img" aria-label="Jajargenjang a = 20 cm, sisi miring 12 cm">
+<polygon points="76,40 216,40 170,110 30,110" fill="#fdf3d1" stroke="#b8860b" stroke-width="2"/>
+<text ${T} x="123" y="130" text-anchor="middle">a = 20 cm</text>
+<text ${T} x="204" y="78">12 cm</text></svg>`;
+const FIG5 = `<svg width="260" height="150" viewBox="0 0 260 150" role="img" aria-label="Trapesium sama kaki sisi sejajar 12 cm dan 22 cm, tinggi 6 cm">
+<polygon points="71,60 169,60 210,110 30,110" fill="#dff2e3" stroke="#1f9d61" stroke-width="2"/>
+<line x1="120" y1="60" x2="120" y2="110" stroke="#d64550" stroke-width="1.6" stroke-dasharray="5,4"/>
+<rect x="112" y="102" width="8" height="8" fill="none" stroke="#d64550" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#d64550" x="128" y="90">t = 6 cm</text>
+<text ${T} x="120" y="50" text-anchor="middle">12 cm</text>
+<text ${T} x="120" y="130" text-anchor="middle">22 cm</text></svg>`;
+const FIG13 = `<svg width="260" height="150" viewBox="0 0 260 150" role="img" aria-label="Persegi panjang p = 20 cm, l = 12 cm">
+<rect x="40" y="20" width="160" height="96" fill="#dbe9fb" stroke="#1e5aa8" stroke-width="2"/>
+<text ${T} x="208" y="72">12 cm</text>
+<text ${T} x="120" y="136" text-anchor="middle">p = 20 cm</text></svg>`;
+const FIG14 = `<svg width="230" height="140" viewBox="0 0 230 140" role="img" aria-label="Segitiga siku-siku dengan sisi 8 cm, 15 cm, dan 17 cm">
+<polygon points="30,105 150,105 30,41" fill="#fbe3ea" stroke="#d64550" stroke-width="2"/>
+<rect x="30" y="97" width="8" height="8" fill="none" stroke="#d64550" stroke-width="1.2"/>
+<text ${T} x="14" y="76" text-anchor="middle">8 cm</text>
+<text ${T} x="90" y="125" text-anchor="middle">15 cm</text>
+<text ${T} x="105" y="66">17 cm</text></svg>`;
+const FIG15 = `<svg width="250" height="150" viewBox="0 0 250 150" role="img" aria-label="Lingkaran penuh dengan jari-jari 10 cm">
+<circle cx="115" cy="65" r="52" fill="#dbeefb" stroke="#1e7aa8" stroke-width="2"/>
+<line x1="115" y1="65" x2="167" y2="65" stroke="#1e7aa8" stroke-width="1.6" stroke-dasharray="5,4"/>
+<circle cx="115" cy="65" r="2.6" fill="#1e7aa8"/>
+<text ${T} x="115" y="140" text-anchor="middle">r = 10 cm</text></svg>`;
+const FIG22 = `<svg width="230" height="185" viewBox="0 0 230 185" role="img" aria-label="Bangun gabungan persegi 10 x 10 cm dan segitiga sama kaki tinggi 6 cm, sisi miring 8 cm">
+<polygon points="70,72 150,72 110,24" fill="#fdeecd" stroke="#b8860b" stroke-width="2"/>
+<rect x="70" y="72" width="80" height="80" fill="#dbe9fb" stroke="#1e5aa8" stroke-width="2"/>
+<line x1="110" y1="24" x2="110" y2="72" stroke="#d64550" stroke-width="1.6" stroke-dasharray="5,4"/>
+<text font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#d64550" x="118" y="52">t = 6 cm</text>
+<text ${T} x="62" y="52" text-anchor="end">8 cm</text>
+<text ${T} x="176" y="116">10 cm</text>
+<text ${T} x="110" y="172" text-anchor="middle">10 cm</text></svg>`;
+const FIG23 = `<svg width="270" height="180" viewBox="0 0 270 180" role="img" aria-label="Persegi panjang 20 x 14 cm berisi setengah lingkaran berdiameter 14 cm">
+<rect x="35" y="20" width="160" height="112" fill="#bfe8dd" stroke="#0f8a76" stroke-width="2"/>
+<path d="M35,20 A56,56 0 0 1 35,132 Z" fill="#ffffff" stroke="#0f8a76" stroke-width="2"/>
+<text ${T} x="115" y="158" text-anchor="middle">20 cm</text>
+<text ${T} x="203" y="80">14 cm</text></svg>`;
+const FIG24 = `<svg width="250" height="150" viewBox="0 0 250 150" role="img" aria-label="Trapesium siku-siku sisi sejajar 9 cm dan 15 cm, tinggi 8 cm, sisi miring 10 cm">
+<polygon points="40,35 117,35 168,103 40,103" fill="#dff2e3" stroke="#1f9d61" stroke-width="2"/>
+<rect x="40" y="95" width="8" height="8" fill="none" stroke="#1f9d61" stroke-width="1.2"/>
+<text ${T} x="78" y="25" text-anchor="middle">9 cm</text>
+<text ${T} x="104" y="126" text-anchor="middle">15 cm</text>
+<text ${T} x="24" y="72" text-anchor="middle">8 cm</text>
+<text ${T} x="180" y="72">10 cm</text></svg>`;
+const FIG25 = `<svg width="260" height="155" viewBox="0 0 260 155" role="img" aria-label="Cincin dua lingkaran sepusat R = 14 cm dan r = 7 cm">
+<circle cx="105" cy="72" r="54" fill="#fdeecd" stroke="#b8860b" stroke-width="2"/>
+<circle cx="105" cy="72" r="27" fill="#ffffff" stroke="#b8860b" stroke-width="2"/>
+<line x1="105" y1="72" x2="159" y2="72" stroke="#b8860b" stroke-width="1.4" stroke-dasharray="5,4"/>
+<circle cx="105" cy="72" r="2.4" fill="#b8860b"/>
+<text ${T} x="167" y="62">R = 14 cm</text>
+<text ${T} x="167" y="82">r = 7 cm</text></svg>`;
+const FIG = f => `<div class="qfig">${f}</div>`;
+
+/* ================= BANK SOAL (dari naskah PDF Paket 2) ================= */
+const QUESTIONS = [
+  /* ---------- BAGIAN A: PILIHAN GANDA (1-10) ---------- */
+  { n:1, t:'pg', text:`[Langsung] Diketahui sebuah persegi panjang memiliki panjang 24 cm dan lebar 11 cm. Luas dan keliling persegi panjang tersebut berturut-turut adalah ….`,
+    opts:['70 cm² dan 264 cm','264 cm² dan 70 cm','254 cm² dan 70 cm','264 cm² dan 35 cm'], key:1,
+    pemb:`Luas = p × l = 24 × 11 = <b>264 cm²</b>. Keliling = 2 × (p + l) = 2 × (24 + 11) = 2 × 35 = <b>70 cm</b>. Jadi luas 264 cm² dan keliling 70 cm. Jawaban: <b>B</b>.` },
+
+  { n:2, t:'pg', text:`[Langsung] Sebuah segitiga sama sisi memiliki panjang sisi 16 cm. Keliling segitiga tersebut adalah ….`,
+    opts:['32 cm','48 cm','64 cm','256 cm'], key:1,
+    pemb:`Keliling segitiga sama sisi = 3 × s = 3 × 16 = <b>48 cm</b>. Jawaban: <b>B</b>.` },
+
+  { n:3, t:'pg', text:`[Bergambar] Perhatikan gambar persegi di bawah ini! Jika panjang sisinya 17 cm, maka luas persegi tersebut adalah ….${FIG(FIG3)}`,
+    opts:['68 cm²','189 cm²','289 cm²','299 cm²'], key:2,
+    pemb:`Luas persegi = s × s = 17 × 17 = <b>289 cm²</b>. Jawaban: <b>C</b>.` },
+
+  { n:4, t:'pg', text:`[Bergambar] Perhatikan gambar jajargenjang berikut! Keliling jajargenjang tersebut adalah ….${FIG(FIG4)}`,
+    opts:['32 cm','64 cm','120 cm','240 cm'], key:1,
+    pemb:`Keliling jajargenjang = 2 × (a + sisi miring) = 2 × (20 + 12) = 2 × 32 = <b>64 cm</b>. Jawaban: <b>B</b>.` },
+
+  { n:5, t:'pg', text:`[Bergambar] Perhatikan gambar trapesium sama kaki di bawah ini! Luas trapesium tersebut adalah ….${FIG(FIG5)}`,
+    opts:['102 cm²','132 cm²','204 cm²','68 cm²'], key:0,
+    pemb:`Luas trapesium = ½ × (jumlah sisi sejajar) × tinggi = ½ × (12 + 22) × 6 = ½ × 34 × 6 = <b>102 cm²</b>. Jawaban: <b>A</b>.` },
+
+  { n:6, t:'pg', text:`[Cerita] Sebuah kebun berbentuk persegi memiliki panjang sisi 18 meter. Di sekeliling kebun akan dipasang kawat berduri sebanyak 2 lapis. Total panjang kawat berduri yang dibutuhkan adalah ….`,
+    opts:['72 meter','144 meter','324 meter','108 meter'], key:1,
+    pemb:`Keliling kebun = 4 × 18 = 72 m. Untuk 2 lapis kawat = 2 × 72 = <b>144 meter</b>. Jawaban: <b>B</b>.` },
+
+  { n:7, t:'pg', text:`[Cerita] Sebuah cermin dinding berbentuk lingkaran memiliki jari-jari 28 cm. Luas permukaan cermin tersebut adalah … (gunakan π = 22/7).`,
+    opts:['176 cm²','616 cm²','1.232 cm²','2.464 cm²'], key:3,
+    pemb:`Luas lingkaran = π × r × r = (22/7) × 28 × 28 = 22 × 4 × 28 = <b>2.464 cm²</b>. Jawaban: <b>D</b>.` },
+
+  { n:8, t:'pg', text:`[Cerita] Paman memiliki sawah berbentuk segitiga dengan panjang alas 30 meter dan tinggi 18 meter. Luas sawah paman adalah ….`,
+    opts:['270 m²','540 m²','96 m²','480 m²'], key:0,
+    pemb:`Luas segitiga = ½ × alas × tinggi = ½ × 30 × 18 = <b>270 m²</b>. Jawaban: <b>A</b>.` },
+
+  { n:9, t:'pg', text:`[Cerita] Sebuah lapangan futsal berbentuk persegi panjang dengan luas 450 m² dan panjang 30 meter. Lebar lapangan futsal tersebut adalah ….`,
+    opts:['12 meter','15 meter','18 meter','20 meter'], key:1,
+    pemb:`Lebar = Luas ÷ panjang = 450 ÷ 30 = <b>15 meter</b>. Jawaban: <b>B</b>.` },
+
+  { n:10, t:'pg', text:`[Cerita] Rina membuat sebuah hiasan dinding berbentuk belah ketupat dengan panjang sisi 15 cm. Ia ingin menghias pinggirannya dengan pita emas. Jika harga pita Rp4.000,00 per 10 cm, maka biaya pita yang harus dikeluarkan Rina adalah ….`,
+    opts:['Rp16.000,00','Rp20.000,00','Rp24.000,00','Rp60.000,00'], key:2,
+    pemb:`Keliling belah ketupat = 4 × 15 = 60 cm. Banyak pita = 60 ÷ 10 = 6 bagian. Biaya = 6 × Rp4.000,00 = <b>Rp24.000,00</b>. Jawaban: <b>C</b>.` },
+
+  /* ---------- BAGIAN B: BENAR / SALAH (11-20) ---------- */
+  { n:11, t:'bs', text:`[Langsung] Diketahui sebuah persegi memiliki luas 169 cm². Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Panjang sisi persegi tersebut adalah 13 cm.`, k:true},
+      {x:`Keliling persegi tersebut adalah 52 cm.`, k:true},
+      {x:`Jika sisinya dikurangi 3 cm, luasnya menjadi 100 cm².`, k:true}
+    ],
+    pemb:`a. s = √169 = <b>13 cm</b> → <b>Benar</b>. b. K = 4 × 13 = <b>52 cm</b> → <b>Benar</b>. c. Sisi menjadi 13 − 3 = 10 cm, maka L = 10 × 10 = <b>100 cm²</b> → <b>Benar</b>.` },
+
+  { n:12, t:'bs', text:`[Langsung] Diketahui sebuah layang-layang memiliki diagonal 18 cm dan 24 cm. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Luas layang-layang tersebut adalah 216 cm².`, k:true},
+      {x:`Setengah dari luas layang-layang tersebut adalah 108 cm².`, k:true},
+      {x:`Hasil kali kedua diagonalnya adalah 432 cm².`, k:true}
+    ],
+    pemb:`a. L = ½ × d<sub>1</sub> × d<sub>2</sub> = ½ × 18 × 24 = <b>216 cm²</b> → <b>Benar</b>. b. ½ × 216 = <b>108 cm²</b> → <b>Benar</b>. c. 18 × 24 = <b>432 cm²</b> → <b>Benar</b>.` },
+
+  { n:13, t:'bs', text:`[Bergambar] Perhatikan gambar persegi panjang berikut ini! (p = 20 cm, l = 12 cm). Tentukan Benar atau Salah setiap pernyataan berikut.${FIG(FIG13)}`,
+    st:[
+      {x:`Keliling persegi panjang tersebut adalah 64 cm.`, k:true},
+      {x:`Luas persegi panjang tersebut adalah 240 cm².`, k:true},
+      {x:`Jika persegi panjang dibagi menjadi 2 segitiga sama besar, luas tiap segitiga 100 cm².`, k:false}
+    ],
+    pemb:`a. K = 2 × (20 + 12) = <b>64 cm</b> → <b>Benar</b>. b. L = 20 × 12 = <b>240 cm²</b> → <b>Benar</b>. c. Tiap segitiga = ½ × 240 = <b>120 cm²</b>, bukan 100 cm² → <b>Salah</b>.` },
+
+  { n:14, t:'bs', text:`[Bergambar] Perhatikan gambar segitiga siku-siku di bawah ini! Tentukan Benar atau Salah setiap pernyataan berikut.${FIG(FIG14)}`,
+    st:[
+      {x:`Keliling segitiga tersebut adalah 40 cm.`, k:true},
+      {x:`Luas segitiga tersebut adalah 60 cm².`, k:true},
+      {x:`Luas segitiga sama dengan luas persegi panjang berukuran 10 cm × 6 cm.`, k:true}
+    ],
+    pemb:`a. K = 15 + 8 + 17 = <b>40 cm</b> → <b>Benar</b>. b. L = ½ × 15 × 8 = <b>60 cm²</b> → <b>Benar</b>. c. Luas persegi panjang = 10 × 6 = 60 cm², sama dengan luas segitiga → <b>Benar</b>.` },
+
+  { n:15, t:'bs', text:`[Bergambar] Perhatikan gambar lingkaran penuh berikut! (Jari-jari = 10 cm, gunakan π = 3,14). Tentukan Benar atau Salah setiap pernyataan berikut.${FIG(FIG15)}`,
+    st:[
+      {x:`Diameter lingkaran tersebut adalah 20 cm.`, k:true},
+      {x:`Keliling lingkaran tersebut adalah 62,8 cm.`, k:true},
+      {x:`Luas lingkaran tersebut adalah 314 cm².`, k:true}
+    ],
+    pemb:`a. d = 2 × 10 = <b>20 cm</b> → <b>Benar</b>. b. K = π × d = 3,14 × 20 = <b>62,8 cm</b> → <b>Benar</b>. c. L = π × r × r = 3,14 × 10 × 10 = <b>314 cm²</b> → <b>Benar</b>.` },
+
+  { n:16, t:'bs', text:`[Cerita] Sebuah teras rumah berbentuk persegi panjang berukuran panjang 6 meter dan lebar 4 meter akan dipasang ubin berbentuk persegi dengan sisi 40 cm (0,4 m). Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Luas teras rumah adalah 24 m².`, k:true},
+      {x:`Luas satu buah ubin adalah 0,16 m².`, k:true},
+      {x:`Banyak ubin yang dibutuhkan adalah 150 buah.`, k:true}
+    ],
+    pemb:`a. L teras = 6 × 4 = <b>24 m²</b> → <b>Benar</b>. b. L ubin = 0,4 × 0,4 = <b>0,16 m²</b> → <b>Benar</b>. c. Banyak ubin = 24 ÷ 0,16 = <b>150 buah</b> → <b>Benar</b>.` },
+
+  { n:17, t:'bs', text:`[Cerita] Doni berlari mengelilingi lintasan berbentuk persegi panjang berukuran 40 m × 25 m sebanyak 4 kali putaran. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Jarak satu putaran penuh adalah 130 meter.`, k:true},
+      {x:`Total jarak yang ditempuh Doni adalah 520 meter.`, k:true},
+      {x:`Luas area lintasan tersebut adalah 900 m².`, k:false}
+    ],
+    pemb:`a. K = 2 × (40 + 25) = <b>130 m</b> → <b>Benar</b>. b. 4 × 130 = <b>520 m</b> → <b>Benar</b>. c. L = 40 × 25 = <b>1.000 m²</b>, bukan 900 m² → <b>Salah</b>.` },
+
+  { n:18, t:'bs', text:`[Cerita] Sebuah taman berbentuk jajargenjang dengan panjang alas 24 m dan tinggi 10 m akan ditanami rumput gajah. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Luas taman tersebut adalah 240 m².`, k:true},
+      {x:`Jika harga rumput Rp20.000,00 per m², total biaya rumput adalah Rp4.800.000,00.`, k:true},
+      {x:`Jika alasnya diperpendek menjadi 20 m (tinggi tetap), luasnya berkurang 50 m².`, k:false}
+    ],
+    pemb:`a. L = alas × tinggi = 24 × 10 = <b>240 m²</b> → <b>Benar</b>. b. Biaya = 240 × Rp20.000,00 = <b>Rp4.800.000,00</b> → <b>Benar</b>. c. L baru = 20 × 10 = 200 m², luas berkurang 240 − 200 = <b>40 m²</b>, bukan 50 m² → <b>Salah</b>.` },
+
+  { n:19, t:'bs', text:`[Cerita] Ayah membuat kolam ikan berbentuk lingkaran dengan diameter 42 dm (gunakan π = 22/7). Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Jari-jari kolam ikan adalah 21 dm.`, k:true},
+      {x:`Keliling bibir kolam ikan adalah 132 dm.`, k:true},
+      {x:`Luas permukaan kolam ikan adalah 1.386 dm².`, k:true}
+    ],
+    pemb:`a. r = 42 ÷ 2 = <b>21 dm</b> → <b>Benar</b>. b. K = π × d = (22/7) × 42 = <b>132 dm</b> → <b>Benar</b>. c. L = π × r × r = (22/7) × 21 × 21 = <b>1.386 dm²</b> → <b>Benar</b>.` },
+
+  { n:20, t:'bs', text:`[Cerita] Terdapat dua buah kartu ucapan. Kartu A berbentuk persegi dengan sisi 12 cm, sedangkan Kartu B berbentuk segitiga dengan alas 16 cm dan tinggi 18 cm. Tentukan Benar atau Salah setiap pernyataan berikut.`,
+    st:[
+      {x:`Luas Kartu A adalah 144 cm².`, k:true},
+      {x:`Luas Kartu B adalah 144 cm².`, k:true},
+      {x:`Luas Kartu A sama dengan luas Kartu B.`, k:true}
+    ],
+    pemb:`a. L<sub>A</sub> = 12 × 12 = <b>144 cm²</b> → <b>Benar</b>. b. L<sub>B</sub> = ½ × 16 × 18 = <b>144 cm²</b> → <b>Benar</b>. c. Karena 144 cm² = 144 cm², luas Kartu A sama dengan luas Kartu B → <b>Benar</b>.` },
+
+  /* ---------- BAGIAN C: PILIHAN GANDA KOMPLEKS (21-30) ---------- */
+  { n:21, t:'pgk', text:`[Langsung] Diketahui sebuah belah ketupat memiliki panjang sisi 13 cm, diagonal pertama 10 cm, dan diagonal kedua 24 cm. Pernyataan yang BENAR adalah ….`,
+    st:[`Keliling belah ketupat adalah 52 cm.`,
+        `Luas belah ketupat adalah 120 cm².`,
+        `Jumlah panjang kedua diagonalnya adalah 34 cm.`,
+        `Luas belah ketupat sama dengan setengah hasil kali sisinya.`],
+    key:[0,1,2],
+    pemb:`K = 4 × 13 = <b>52 cm</b> (pernyataan 1 benar). L = ½ × 10 × 24 = <b>120 cm²</b> (pernyataan 2 benar). 10 + 24 = <b>34 cm</b> (pernyataan 3 benar). Luas belah ketupat = ½ × d<sub>1</sub> × d<sub>2</sub>, bukan setengah hasil kali sisinya (pernyataan 4 salah). Pernyataan benar: <b>1, 2, dan 3</b>.` },
+
+  { n:22, t:'pgk', text:`[Bergambar] Perhatikan gambar gabungan persegi dan segitiga sama kaki berikut! (Persegi 10 cm × 10 cm, tinggi segitiga 6 cm, sisi miring segitiga 8 cm). Pernyataan yang BENAR adalah ….${FIG(FIG22)}`,
+    st:[`Luas bagian persegi adalah 100 cm².`,
+        `Luas bagian segitiga adalah 30 cm².`,
+        `Luas total bangun gabungan adalah 130 cm².`,
+        `Keliling bagian luar bangun gabungan adalah 46 cm.`],
+    key:[0,1,2,3],
+    pemb:`L persegi = 10 × 10 = <b>100 cm²</b> (pernyataan 1 benar). L segitiga = ½ × 10 × 6 = <b>30 cm²</b> (pernyataan 2 benar). L total = 100 + 30 = <b>130 cm²</b> (pernyataan 3 benar). Keliling bagian luar = 10 + 10 + 10 + 8 + 8 = <b>46 cm</b> (pernyataan 4 benar). Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` },
+
+  { n:23, t:'pgk', text:`[Bergambar] Perhatikan gambar persegi panjang berukuran 20 cm × 14 cm yang di dalamnya terdapat sebuah setengah lingkaran berdiameter 14 cm! (Gunakan π = 22/7). Pernyataan yang BENAR adalah ….${FIG(FIG23)}`,
+    st:[`Luas persegi panjang utuh adalah 280 cm².`,
+        `Luas setengah lingkaran putih adalah 77 cm².`,
+        `Luas daerah yang diarsir (hijau toska) adalah 203 cm².`,
+        `Jari-jari setengah lingkaran adalah 7 cm.`],
+    key:[0,1,2,3],
+    pemb:`L persegi panjang = 20 × 14 = <b>280 cm²</b> (pernyataan 1 benar). L setengah lingkaran = ½ × (22/7) × 7 × 7 = <b>77 cm²</b> (pernyataan 2 benar). L diarsir = 280 − 77 = <b>203 cm²</b> (pernyataan 3 benar). r = 14 ÷ 2 = <b>7 cm</b> (pernyataan 4 benar). Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` },
+
+  { n:24, t:'pgk', text:`[Bergambar] Perhatikan gambar trapesium siku-siku berikut! (Sisi atas = 9 cm, sisi bawah = 15 cm, tinggi = 8 cm, sisi miring = 10 cm). Pernyataan yang BENAR adalah ….${FIG(FIG24)}`,
+    st:[`Keliling trapesium adalah 42 cm.`,
+        `Luas trapesium adalah 96 cm².`,
+        `Jumlah panjang kedua sisi sejajarnya adalah 24 cm.`,
+        `Luas trapesium lebih besar dari 100 cm².`],
+    key:[0,1,2],
+    pemb:`K = 9 + 15 + 8 + 10 = <b>42 cm</b> (pernyataan 1 benar). L = ½ × (9 + 15) × 8 = ½ × 24 × 8 = <b>96 cm²</b> (pernyataan 2 benar). 9 + 15 = <b>24 cm</b> (pernyataan 3 benar). Karena 96 &lt; 100, luas trapesium tidak lebih besar dari 100 cm² (pernyataan 4 salah). Pernyataan benar: <b>1, 2, dan 3</b>.` },
+
+  { n:25, t:'pgk', text:`[Bergambar] Perhatikan gambar cincin (dua lingkaran sepusat) berikut! Jari-jari lingkaran besar R = 14 cm dan jari-jari lingkaran kecil r = 7 cm (π = 22/7). Pernyataan yang BENAR adalah ….${FIG(FIG25)}`,
+    st:[`Luas lingkaran besar adalah 616 cm².`,
+        `Luas lingkaran kecil adalah 154 cm².`,
+        `Luas daerah cincin (yang diarsir kuning) adalah 462 cm².`,
+        `Keliling lingkaran besar adalah 88 cm.`],
+    key:[0,1,2,3],
+    pemb:`L besar = (22/7) × 14 × 14 = <b>616 cm²</b> (pernyataan 1 benar). L kecil = (22/7) × 7 × 7 = <b>154 cm²</b> (pernyataan 2 benar). L cincin = 616 − 154 = <b>462 cm²</b> (pernyataan 3 benar). K besar = 2 × (22/7) × 14 = <b>88 cm</b> (pernyataan 4 benar). Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` },
+
+  { n:26, t:'pgk', text:`[Cerita] Sebuah kamar tidur berbentuk persegi panjang dengan ukuran 4 m × 3 m. Seluruh lantai kamar akan ditutup karpet seharga Rp50.000,00 per m². Pernyataan yang BENAR adalah ….`,
+    st:[`Luas lantai kamar tidur adalah 12 m².`,
+        `Keliling lantai kamar tidur adalah 14 m.`,
+        `Total biaya pembelian karpet adalah Rp600.000,00.`,
+        `Jika luas karpet yang dibeli 15 m², sisa karpet adalah 3 m².`],
+    key:[0,1,2,3],
+    pemb:`L = 4 × 3 = <b>12 m²</b> (pernyataan 1 benar). K = 2 × (4 + 3) = <b>14 m</b> (pernyataan 2 benar). Biaya = 12 × Rp50.000,00 = <b>Rp600.000,00</b> (pernyataan 3 benar). Sisa = 15 − 12 = <b>3 m²</b> (pernyataan 4 benar). Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` },
+
+  { n:27, t:'pgk', text:`[Cerita] Pak Eko memiliki kolam renang berbentuk persegi panjang berukuran 20 m × 10 m. Di sekeliling tepi luar kolam dibuat keramik selebar 1 m. Pernyataan yang BENAR adalah ….`,
+    st:[`Luas kolam renang saja adalah 200 m².`,
+        `Ukuran luar (kolam + keramik) adalah 22 m × 12 m.`,
+        `Luas total kolam beserta keramik adalah 264 m².`,
+        `Luas area keramik saja adalah 64 m².`],
+    key:[0,1,2,3],
+    pemb:`L dalam = 20 × 10 = <b>200 m²</b> (pernyataan 1 benar). Ukuran luar = (20 + 1 + 1) × (10 + 1 + 1) = <b>22 m × 12 m</b> (pernyataan 2 benar). L total = 22 × 12 = <b>264 m²</b> (pernyataan 3 benar). L keramik = 264 − 200 = <b>64 m²</b> (pernyataan 4 benar). Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` },
+
+  { n:28, t:'pgk', text:`[Cerita] Sebuah papan reklame berbentuk segitiga memiliki keliling 36 m. Jika papan tersebut berbentuk segitiga sama sisi, maka pernyataan yang BENAR adalah ….`,
+    st:[`Panjang setiap sisi papan reklame adalah 12 m.`,
+        `Jika dipasang lampu tiap jarak 3 m di sekelilingnya, dibutuhkan 12 lampu.`,
+        `Panjang dua sisi papan reklame adalah 24 m.`,
+        `Panjang sisi papan reklame lebih dari 15 m.`],
+    key:[0,1,2],
+    pemb:`s = 36 ÷ 3 = <b>12 m</b> (pernyataan 1 benar). Banyak lampu = 36 ÷ 3 = <b>12 lampu</b> (pernyataan 2 benar). Panjang dua sisi = 2 × 12 = <b>24 m</b> (pernyataan 3 benar). Karena 12 &lt; 15, panjang sisi tidak lebih dari 15 m (pernyataan 4 salah). Pernyataan benar: <b>1, 2, dan 3</b>.` },
+
+  { n:29, t:'pgk', text:`[Cerita] Santi memiliki karton berbentuk persegi berukuran 60 cm × 60 cm. Karton itu akan dipotong menjadi persegi-persegi kecil berukuran 15 cm × 15 cm. Pernyataan yang BENAR adalah ….`,
+    st:[`Luas karton semula adalah 3.600 cm².`,
+        `Luas satu persegi kecil adalah 225 cm².`,
+        `Banyak potongan persegi kecil yang didapat adalah 16 buah.`,
+        `Keliling satu potongan persegi kecil adalah 45 cm.`],
+    key:[0,1,2],
+    pemb:`L karton = 60 × 60 = <b>3.600 cm²</b> (pernyataan 1 benar). L persegi kecil = 15 × 15 = <b>225 cm²</b> (pernyataan 2 benar). Banyak potongan = 3.600 ÷ 225 = <b>16 buah</b> (pernyataan 3 benar). K persegi kecil = 4 × 15 = <b>60 cm</b>, bukan 45 cm (pernyataan 4 salah). Pernyataan benar: <b>1, 2, dan 3</b>.` },
+
+  { n:30, t:'pgk', text:`[Cerita] Sebuah pita sepanjang 48 cm akan dibentuk menjadi sebuah bangun datar tertutup tanpa sisa. Bangun datar yang DAPAT dibuat dari pita tersebut adalah ….`,
+    st:[`Persegi dengan sisi 12 cm.`,
+        `Persegi panjang dengan ukuran 14 cm × 10 cm.`,
+        `Segitiga sama sisi dengan sisi 16 cm.`,
+        `Jajargenjang dengan sisi 15 cm dan 9 cm.`],
+    key:[0,1,2,3],
+    pemb:`Pita dapat membentuk bangun jika keliling bangun = 48 cm. K persegi = 4 × 12 = 48 cm (pernyataan 1 benar). K persegi panjang = 2 × (14 + 10) = 48 cm (pernyataan 2 benar). K segitiga = 3 × 16 = 48 cm (pernyataan 3 benar). K jajargenjang = 2 × (15 + 9) = 48 cm (pernyataan 4 benar). Jadi <b>semua pernyataan (1, 2, 3, dan 4) benar</b>.` }
+];
+const N_TOTAL = QUESTIONS.length;
+const BAGIAN = q => q.n <= 10 ? 'A' : (q.n <= 20 ? 'B' : 'C');
+const TYPE_LABEL = { pg:'Pilihan Ganda', bs:'Benar / Salah', pgk:'Pilihan Ganda Kompleks' };
+
+/* ================= STATE & SESI ================= */
+const SKEY = 'tkaGeoBDp2_media_v1';
+let S = null;              // sesi aktif
+let savedS = null;         // sesi tersimpan untuk dilanjutkan
+let timerId = null, tickCount = 0, toastTid = null;
+let coverNames = ['', '', '', ''];
+let stuCount = 1;
+
+const $ = s => document.querySelector(s);
+const pad2 = v => String(v).padStart(2, '0');
+const fmtScore = s => (s % 1 === 0 ? String(s) : s.toFixed(1).replace('.', ','));
+
+function saveSession(){ try{ localStorage.setItem(SKEY, JSON.stringify(S)); }catch(e){} }
+function clearSession(){ try{ localStorage.removeItem(SKEY); }catch(e){} }
+
+function showScreen(name){
+  ['cover','quiz','analysis','review','recap'].forEach(id =>
+    $('#screen-' + id).classList.toggle('hidden', id !== name));
+}
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTid);
+  toastTid = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+function showModal({ title, body, buttons, lock }){
+  const box = $('#modal-box');
+  box.innerHTML = `<h3>${title}</h3><div>${body}</div>
+    <div class="mbtns">${buttons.map((b,i) =>
+      `<button class="btn ${b.c||'btn-primary'}" data-mbtn="${i}">${b.t}</button>`).join('')}</div>`;
+  box.dataset.lock = lock ? '1' : '';
+  $('#modal-back').classList.remove('hidden');
+  box.querySelectorAll('.mbtns .btn').forEach((el, i) => {
+    el.addEventListener('click', () => { if(!buttons[i].keep) hideModal(); buttons[i].fn && buttons[i].fn(); });
+  });
+}
+function hideModal(){ $('#modal-back').classList.add('hidden'); }
+
+/* ================= COVER ================= */
+function renderNameInputs(){
+  const wrap = $('#name-wrap');
+  wrap.innerHTML = '';
+  for(let i = 0; i < stuCount; i++){
+    const d = document.createElement('div');
+    d.innerHTML = `<input type="text" maxlength="30" placeholder="Nama Siswa ${i+1}" value="${coverNames[i] || ''}" data-ni="${i}" aria-label="Nama siswa ${i+1}">`;
+    const inp = d.firstChild;
+    inp.addEventListener('input', e => { coverNames[i] = e.target.value; });
+    wrap.appendChild(inp);
+  }
+  $('#stu-val').textContent = stuCount + ' siswa';
+}
+function renderCover(){
+  renderNameInputs();
+  const card = $('#resume-card');
+  if(savedS){
+    const nm = savedS.students[savedS.cur] ? savedS.students[savedS.cur].name : 'Siswa';
+    const fase = { quiz:'sedang mengerjakan soal', analysis:'melihat analisis hasil', review:'melihat pembahasan', recap:'melihat rekap akhir' }[savedS.phase] || '';
+    const sisa = savedS.phase === 'quiz' ? ` — sisa waktu ${pad2(Math.floor(savedS.remaining/60))}:${pad2(savedS.remaining%60)}` : '';
+    $('#resume-text').innerHTML = `💾 Sesi tersimpan ditemukan: <b>${nm}</b> (Siswa ${savedS.cur+1}/${savedS.students.length}) ${fase}${sisa}. Lanjutkan tanpa mengulang dari awal?`;
+    card.classList.remove('hidden');
+  } else {
+    card.classList.add('hidden');
+  }
+}
+function updatePresetChips(){
+  const val = $('#dur-input').value;
+  document.querySelectorAll('.chip-btn[data-min]').forEach(b =>
+    b.classList.toggle('on', b.dataset.min === String(val)));
+}
+function startSession(){
+  const dur = Math.min(300, Math.max(1, parseInt($('#dur-input').value, 10) || 45));
+  const names = [];
+  for(let i = 0; i < stuCount; i++) names.push(coverNames[i].trim() || ('Siswa ' + (i+1)));
+  S = { v:1, durationMin:dur, cur:0, remaining:dur*60, elapsed:0, q:1, phase:'quiz',
+        students: names.map(n => ({ name:n, answers:{}, result:null })) };
+  saveSession();
+  showScreen('quiz'); renderQuiz(); startTimer();
+  window.scrollTo(0, 0);
+  toast('🎯 Selamat berlatih, ' + S.students[0].name + '!');
+}
+
+/* ================= QUIZ ================= */
+function startTimer(){
+  stopTimer(); tickCount = 0;
+  timerId = setInterval(tick, 1000);
+  updateTimerUI();
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+function tick(){
+  S.remaining--;
+  S.elapsed = (S.elapsed || 0) + 1;
+  if(S.remaining <= 0){ S.remaining = 0; updateTimerUI(); stopTimer(); autoFinish(); return; }
+  updateTimerUI();
+  if(++tickCount % 5 === 0) saveSession();
+}
+function updateTimerUI(){
+  const el = $('#timer-val');
+  if(el) el.textContent = pad2(Math.floor(S.remaining/60)) + ':' + pad2(S.remaining%60);
+  const box = $('#timer-box');
+  if(box) box.classList.toggle('danger', S.remaining < 300);
+}
+function plusMinute(){
+  S.remaining += 60;
+  updateTimerUI(); saveSession();
+  toast('⏱ +1 menit ditambahkan — sisa waktu ' + pad2(Math.floor(S.remaining/60)) + ':' + pad2(S.remaining%60));
+}
+
+function getAns(qn){ return S.students[S.cur].answers[qn]; }
+function answeredCount(){ return QUESTIONS.filter(q => isAnswered(q, getAns(q.n))).length; }
+
+function renderQuiz(){
+  showScreen('quiz');
+  $('#who-nm').textContent = S.students[S.cur].name;
+  $('#who-role').textContent = `Siswa ${S.cur+1} dari ${S.students.length} • ${N_TOTAL} soal • ${S.durationMin} menit`;
+  renderQuizBody();
+}
+function renderQuizBody(keepScroll){
+  const y = window.scrollY;
+  const q = QUESTIONS[S.q - 1];
+  const a = getAns(q.n);
+  const bag = BAGIAN(q);
+
+  let status, done;
+  if(q.t === 'pg'){ done = a && a.c != null; status = done ? 'Sudah dijawab ✓' : 'Belum dijawab'; }
+  else if(q.t === 'bs'){
+    const cnt = a && a.v ? a.v.filter(v => v === true || v === false).length : 0;
+    done = cnt === q.st.length;
+    status = cnt === 0 ? 'Belum dijawab' : `${cnt}/${q.st.length} pernyataan terisi ${done ? '✓' : ''}`;
+  } else {
+    const cnt = a && a.k ? a.k.filter(Boolean).length : 0;
+    done = cnt > 0;
+    status = cnt === 0 ? 'Belum dicentang' : `${cnt} pernyataan dicentang`;
+  }
+
+  let ansHtml = '';
+  if(q.t === 'pg'){
+    ansHtml = q.opts.map((o, i) => `
+      <button type="button" class="opt ${a && a.c === i ? 'sel' : ''}" data-act="pickPG" data-i="${i}">
+        <span class="ltr">${'ABCD'[i]}</span><span class="otxt">${o}</span>
+      </button>`).join('');
+  } else if(q.t === 'bs'){
+    ansHtml = q.st.map((st, i) => {
+      const v = a && a.v ? a.v[i] : null;
+      return `<div class="bs-row">
+        <span class="st-lab">${'abc'[i]}</span>
+        <span class="st-txt">${st.x}</span>
+        <span class="bs-btns">
+          <button type="button" class="bs-btn ${v === true ? 'sel-true' : ''}" data-act="pickBS" data-i="${i}" data-v="1">Benar</button>
+          <button type="button" class="bs-btn ${v === false ? 'sel-false' : ''}" data-act="pickBS" data-i="${i}" data-v="0">Salah</button>
+        </span>
+      </div>`;
+    }).join('');
+  } else {
+    ansHtml = q.st.map((st, i) => {
+      const c = a && a.k ? !!a.k[i] : false;
+      return `<button type="button" class="pgk-row ${c ? 'sel' : ''}" data-act="pickPGK" data-i="${i}">
+        <span class="ck">✓</span><span class="st-txt">${st}</span>
+      </button>`;
+    }).join('');
+  }
+
+  const navBtns = QUESTIONS.map(q2 => {
+    const ansd = isAnswered(q2, getAns(q2.n));
+    return `<button type="button" class="ng ${ansd ? 'ans' : ''} ${q2.n === q.n ? 'cur' : ''}" data-act="jump" data-n="${q2.n}" aria-label="Soal ${q2.n}">${q2.n}</button>`;
+  }).join('');
+
+  $('#quiz-body').innerHTML = `
+    <div class="card">
+      <div class="qmeta">
+        <span class="badge b-pg ${q.t === 'bs' ? '' : q.t === 'pgk' ? '' : ''}" style="${q.t === 'bs' ? 'background:var(--green-l);color:var(--green)' : q.t === 'pgk' ? 'background:var(--purple-l);color:var(--purple)' : ''}">${TYPE_LABEL[q.t]}</span>
+        <span class="badge b-bag">Bagian ${bag}</span>
+        <span class="qnum">Soal ${q.n} / ${N_TOTAL}</span>
+        <span class="b-status ${done ? 'done' : ''}">${status}</span>
+      </div>
+      <div class="qtext">${q.text}</div>
+      <div class="rev-ans">
+        ${q.t === 'bs' ? '<p class="qhint">Pilih Benar atau Salah untuk setiap pernyataan (a, b, c).</p>' : ''}
+        ${q.t === 'pgk' ? '<p class="qhint">Klik untuk mencentang — pilih semua pernyataan yang benar (jawaban benar dapat 2, 3, atau 4 pernyataan). Klik lagi untuk membatalkan.</p>' : ''}
+        ${ansHtml}
+      </div>
+    </div>
+    <div class="card">
+      <div class="prog">Navigasi Soal — terjawab ${answeredCount()} dari ${N_TOTAL}</div>
+      <div class="navrow">
+        <button type="button" class="btn btn-outline" data-act="prev" ${q.n === 1 ? 'disabled' : ''}>← Sebelumnya</button>
+        <button type="button" class="btn btn-outline" data-act="next" ${q.n === N_TOTAL ? 'disabled' : ''}>Berikutnya →</button>
+      </div>
+      <div class="navgrid">${navBtns}</div>
+      <div class="legend">
+        <span><i style="background:var(--green)"></i>Sudah dijawab</span>
+        <span><i style="background:#f4f7fb;border:1.5px solid var(--line)"></i>Belum dijawab</span>
+        <span><i style="background:transparent;border:2.5px solid var(--blue)"></i>Soal aktif</span>
+      </div>
+    </div>
+    <div class="card actrow">
+      <button type="button" class="btn btn-primary" data-act="saveAns">💾 Simpan Jawaban</button>
+      <button type="button" class="btn btn-danger" data-act="endExam">🏁 Akhiri Ujian</button>
+    </div>`;
+
+  if(keepScroll) window.scrollTo(0, y);
+}
+
+function pickPG(i){
+  const st = S.students[S.cur];
+  const a = st.answers[S.q] || {};
+  a.c = (a.c === i) ? null : i;
+  st.answers[S.q] = a;
+  saveSession(); renderQuizBody(true);
+}
+function pickBS(i, vstr){
+  const st = S.students[S.cur];
+  const a = st.answers[S.q] || { v:[null, null, null] };
+  if(!a.v) a.v = [null, null, null];
+  const val = vstr === '1';
+  a.v[i] = (a.v[i] === val) ? null : val;
+  st.answers[S.q] = a;
+  saveSession(); renderQuizBody(true);
+}
+function pickPGK(i){
+  const st = S.students[S.cur];
+  const a = st.answers[S.q] || { k:[false, false, false, false] };
+  if(!a.k) a.k = [false, false, false, false];
+  a.k[i] = !a.k[i];
+  st.answers[S.q] = a;
+  saveSession(); renderQuizBody(true);
+}
+function moveQ(d){ S.q = Math.min(N_TOTAL, Math.max(1, S.q + d)); renderQuizBody(); window.scrollTo({ top:0, behavior:'smooth' }); }
+function jumpQ(n){ S.q = n; renderQuizBody(); window.scrollTo({ top:0, behavior:'smooth' }); }
+
+function saveAnsBtn(){
+  saveSession();
+  toast(`✓ Jawaban tersimpan — ${answeredCount()} dari ${N_TOTAL} soal terjawab`);
+}
+function endExamBtn(){
+  const filled = answeredCount(), kosong = N_TOTAL - filled;
+  showModal({
+    title:'🏁 Akhiri Ujian?',
+    body:`<p>Jawaban terisi: <b>${filled}</b> dari ${N_TOTAL} soal.</p>` +
+         (kosong > 0 ? `<div class="warn">⚠️ Masih ada <b>${kosong}</b> soal belum dijawab. Soal yang tidak dijawab dihitung sebagai salah.</div>` : '<p>Jawabanmu akan langsung dianalisis.</p>'),
+    buttons:[
+      { t:'Batal', c:'btn-ghost' },
+      { t:'Ya, Akhiri & Nilai', c:'btn-danger', fn:() => finishStudent() }
+    ]
+  });
+}
+function autoFinish(){
+  showModal({
+    title:'⏰ Waktu Habis!',
+    body:'<p>Waktu mengerjakan sudah habis. Jawaban yang sudah terisi akan dinilai sekarang.</p>',
+    buttons:[{ t:'Lihat Hasil Analisis', fn:() => finishStudent() }],
+    lock:true
+  });
+}
+</script>
+
+<script>
+/* ================= PENILAIAN ================= */
+function isAnswered(q, a){
+  if(!a) return false;
+  if(q.t === 'pg') return a.c != null;
+  if(q.t === 'bs') return Array.isArray(a.v) && a.v.some(v => v === true || v === false);
+  return Array.isArray(a.k) && a.k.some(Boolean);
+}
+function isCorrect(q, a){
+  if(!isAnswered(q, a)) return false;
+  if(q.t === 'pg') return Number(a.c) === q.key;
+  if(q.t === 'bs') return q.st.every((st, i) => a.v[i] === st.k);
+  return q.st.every((_, i) => !!a.k[i] === q.key.includes(i));
+}
+function gradeStudent(){
+  const benar = [], salah = [], kosong = [];
+  QUESTIONS.forEach(q => {
+    const a = getAns(q.n);
+    if(!isAnswered(q, a)) kosong.push(q.n);
+    else if(isCorrect(q, a)) benar.push(q.n);
+    else salah.push(q.n);
+  });
+  const bag = { A:{ b:0, t:0 }, B:{ b:0, t:0 }, C:{ b:0, t:0 } };
+  QUESTIONS.forEach(q => {
+    const b = BAGIAN(q); bag[b].t++;
+    if(benar.includes(q.n)) bag[b].b++;
+  });
+  return { benar, salah, kosong, score: benar.length / N_TOTAL * 100,
+           bagA:bag.A, bagB:bag.B, bagC:bag.C, usedSec: (S.elapsed || 0) };
+}
+
+function finishStudent(){
+  stopTimer(); hideModal();
+  const res = gradeStudent();
+  res.usedSec = Math.max(0, res.usedSec);
+  S.students[S.cur].result = res;
+  S.phase = 'analysis';
+  saveSession();
+  renderAnalysis();
+  window.scrollTo(0, 0);
+}
+
+/* ================= ANALISIS ================= */
+function donutSvg(score){
+  const C = 2 * Math.PI * 52;
+  const col = score >= 70 ? 'var(--green)' : (score >= 50 ? 'var(--amber)' : 'var(--red)');
+  return `<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="Skor ${fmtScore(score)}">
+    <circle class="bgc" cx="60" cy="60" r="52"/>
+    ${score > 0 ? `<circle class="fgc" cx="60" cy="60" r="52" stroke="${col}"
+      stroke-dasharray="${(C*score/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>` : ''}
+    <text x="60" y="66" text-anchor="middle" font-size="24">${fmtScore(score)}</text>
+  </svg>`;
+}
+function chipList(list, cls){
+  if(!list.length) return '<div class="empty-note">Tidak ada.</div>';
+  return `<div class="qchips">${list.map(n =>
+    `<button type="button" class="qchip ${cls}" data-act="revQ" data-n="${n}" title="Lihat soal ${n} & pembahasan">${n}</button>`).join('')}</div>`;
+}
+function renderAnalysis(){
+  showScreen('analysis');
+  const st = S.students[S.cur], r = st.result;
+  const allDone = S.students.every(x => x.result);
+  const mm = pad2(Math.floor(r.usedSec/60)) + ':' + pad2(r.usedSec%60);
+
+  $('#analysis-body').innerHTML = `
+    <div class="card score-card">
+      <div class="an-title">📊 Analisis Hasil — ${st.name}</div>
+      <div class="an-sub">Siswa ${S.cur+1} dari ${S.students.length} • waktu dipakai ${mm}</div>
+      <div class="score-flex">
+        ${donutSvg(r.score)}
+        <div class="score-big">
+          <div class="lab">Skor Akhir</div>
+          <div class="num">${fmtScore(r.score)}</div>
+        </div>
+      </div>
+      <div class="score-formula">Skor = ${r.benar.length} soal benar ÷ ${N_TOTAL} soal × 100 = <b>${fmtScore(r.score)}</b></div>
+      <div class="stat-row">
+        <div class="stat st-g"><div class="n">${r.benar.length}</div><div class="t">Soal Benar</div></div>
+        <div class="stat st-r"><div class="n">${r.salah.length}</div><div class="t">Soal Salah</div></div>
+        <div class="stat st-s"><div class="n">${r.kosong.length}</div><div class="t">Tidak Dijawab</div></div>
+      </div>
+      <div class="table-scroll" style="margin-top:10px">
+        <table class="tb">
+          <tr><th>Bagian</th><th>Jenis Soal</th><th>Benar</th><th>Dari</th></tr>
+          <tr><td><b>A</b></td><td>Pilihan Ganda (1–10)</td><td>${r.bagA.b}</td><td>${r.bagA.t}</td></tr>
+          <tr><td><b>B</b></td><td>Benar / Salah (11–20)</td><td>${r.bagB.b}</td><td>${r.bagB.t}</td></tr>
+          <tr><td><b>C</b></td><td>Pilihan Ganda Kompleks (21–30)</td><td>${r.bagC.b}</td><td>${r.bagC.t}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🟢 Soal Benar (${r.benar.length})</h3>
+      ${chipList(r.benar, 'g')}
+      <h3 style="margin-top:16px">🔴 Soal Salah (${r.salah.length})</h3>
+      ${chipList(r.salah, 'r')}
+      <h3 style="margin-top:16px">⚪ Tidak Dijawab (${r.kosong.length})</h3>
+      ${chipList(r.kosong, 's')}
+      <p class="hint" style="color:var(--mut);font-size:.82rem;margin-top:10px">Klik nomor soal untuk membuka soal, jawabanmu, dan pembahasannya.</p>
+      <div class="actrow" style="margin-top:8px">
+        <button type="button" class="btn btn-outline" data-act="revQ" data-n="${(r.salah[0] || r.kosong[0] || 1)}">🔍 Lihat Pembahasan Soal</button>
+      </div>
+    </div>
+
+    <div class="card actrow">
+      ${allDone
+        ? `<button type="button" class="btn btn-primary" data-act="goRecap">📋 Rekap Semua Siswa</button>`
+        : `<button type="button" class="btn btn-primary" data-act="nextStu">➡️ Lanjut ke Siswa ${S.cur+2}: “${S.students[S.cur+1].name}”</button>`}
+    </div>`;
+}
+
+/* ================= PEMBAHASAN ================= */
+function openReview(n){ S.phase = 'review'; S.reviewN = Math.min(N_TOTAL, Math.max(1, n || 1)); saveSession(); renderReview(); window.scrollTo(0, 0); }
+function backToAnalysis(){ S.phase = 'analysis'; saveSession(); renderAnalysis(); window.scrollTo(0, 0); }
+
+function renderReview(){
+  showScreen('review');
+  const st = S.students[S.cur], r = st.result;
+  const q = QUESTIONS[S.reviewN - 1];
+  const a = st.answers[q.n];
+  const stat = r.benar.includes(q.n) ? ['benar', 'Jawabanmu BENAR 🎉', 'rb-good']
+             : r.salah.includes(q.n) ? ['salah', 'Jawabanmu BELUM TEPAT', 'rb-bad']
+             : ['kosong', 'Soal ini tidak kamu jawab', 'rb-skip'];
+
+  let ansHtml = '';
+  if(q.t === 'pg'){
+    ansHtml = q.opts.map((o, i) => {
+      const picked = a && a.c != null && Number(a.c) === i;
+      const isKey = i === q.key;
+      const cls = 'opt' + (picked && isKey ? ' good' : picked ? ' bad' : isKey ? ' keymark' : '');
+      const tags = (picked ? `<span class="mark ${isKey ? 'mk-good' : 'mk-bad'}">Jawabanmu</span> ` : '') +
+                   (isKey ? `<span class="mark mk-key">Kunci: ${'ABCD'[i]}</span>` : '');
+      return `<div class="${cls}"><span class="ltr">${'ABCD'[i]}</span><span class="otxt">${o} &nbsp;${tags}</span></div>`;
+    }).join('');
+    if(!a || a.c == null) ansHtml += '<p class="empty-note" style="margin-top:10px">Kamu tidak memilih jawaban pada soal ini.</p>';
+  } else if(q.t === 'bs'){
+    ansHtml = q.st.map((s, i) => {
+      const v = a && a.v ? a.v[i] : null;
+      const ok = v === s.k;
+      const cls = 'bs-row' + (v == null ? '' : ok ? ' good' : ' bad');
+      const mine = v == null ? '<span class="mark" style="background:#eef2f8;color:var(--mut)">Kosong</span>'
+                 : `<span class="mark ${ok ? 'mk-good' : 'mk-bad'}">Jawabanmu: ${v ? 'Benar' : 'Salah'}</span>`;
+      return `<div class="${cls}">
+        <span class="st-lab">${'abc'[i]}</span>
+        <span class="st-txt">${s.x}</span>
+        <span class="bs-btns">${mine}<span class="mark mk-key">Kunci: ${s.k ? 'Benar' : 'Salah'}</span></span>
+      </div>`;
+    }).join('');
+  } else {
+    ansHtml = q.st.map((s, i) => {
+      const checked = a && a.k ? !!a.k[i] : false;
+      const isKey = q.key.includes(i);
+      const cls = 'pgk-row' + (checked && isKey ? ' good' : checked && !isKey ? ' bad' : !checked && isKey ? ' miss' : '');
+      const tags = checked ? (isKey ? '<span class="mark mk-good">✓ Pilihanmu — Benar</span>'
+                                    : '<span class="mark mk-bad">✗ Pilihanmu — Salah</span>')
+                          : (isKey ? '<span class="mark mk-key">Kunci — seharusnya dicentang</span>' : '');
+      return `<div class="${cls}"><span class="ck">${checked ? '✓' : ''}</span><span class="st-txt">${s} &nbsp;${tags}</span></div>`;
+    }).join('');
+    if(!a || !(a.k || []).some(Boolean)) ansHtml += '<p class="empty-note" style="margin-top:10px">Kamu tidak mencentang pernyataan apa pun pada soal ini.</p>';
+  }
+
+  const navBtns = QUESTIONS.map(q2 => {
+    const cls = r.benar.includes(q2.n) ? 'ok' : r.salah.includes(q2.n) ? 'bad' : 'skip';
+    return `<button type="button" class="ng ${cls} ${q2.n === q.n ? 'cur' : ''}" data-act="revQ" data-n="${q2.n}" aria-label="Soal ${q2.n}">${q2.n}</button>`;
+  }).join('');
+
+  $('#review-body').innerHTML = `
+    <div class="rev-top">
+      <button type="button" class="btn btn-ghost" data-act="backAnal">← Kembali ke Analisis</button>
+      <span class="tt">🔍 Pembahasan — ${st.name}</span>
+    </div>
+    <div class="card">
+      <div class="result-banner ${stat[2]}">${stat[1]}</div>
+      <div class="qmeta">
+        <span class="badge b-pg" style="${q.t === 'bs' ? 'background:var(--green-l);color:var(--green)' : q.t === 'pgk' ? 'background:var(--purple-l);color:var(--purple)' : ''}">${TYPE_LABEL[q.t]}</span>
+        <span class="badge b-bag">Bagian ${BAGIAN(q)}</span>
+        <span class="qnum">Soal ${q.n} / ${N_TOTAL}</span>
+      </div>
+      <div class="qtext">${q.text}</div>
+      <div class="rev-ans">${ansHtml}</div>
+      <div class="pemb"><h4>Pembahasan</h4><p>${q.pemb}</p></div>
+    </div>
+    <div class="card">
+      <div class="prog">Navigasi Pembahasan — soal ${q.n} dari ${N_TOTAL}</div>
+      <div class="navrow">
+        <button type="button" class="btn btn-outline" data-act="revPrev" ${q.n === 1 ? 'disabled' : ''}>← Sebelumnya</button>
+        <button type="button" class="btn btn-outline" data-act="revNext" ${q.n === N_TOTAL ? 'disabled' : ''}>Berikutnya →</button>
+      </div>
+      <div class="navgrid">${navBtns}</div>
+      <div class="legend">
+        <span><i style="background:var(--green)"></i>Benar</span>
+        <span><i style="background:var(--red)"></i>Salah</span>
+        <span><i style="background:#cfd8e6"></i>Tidak dijawab</span>
+      </div>
+    </div>`;
+}
+function moveReview(d){ S.reviewN = Math.min(N_TOTAL, Math.max(1, S.reviewN + d)); renderReview(); window.scrollTo({ top:0, behavior:'smooth' }); }
+
+/* ================= REKAP ================= */
+function renderRecap(){
+  showScreen('recap');
+  const allDone = S.students.every(x => x.result);
+  const rows = S.students.map((st, i) => {
+    const r = st.result;
+    const score = r ? r.score : 0;
+    return `<tr class="${r && r.score === Math.max(...S.students.filter(x=>x.result).map(x=>x.result.score)) ? 'best' : ''}">
+      <td>${i+1}</td><td><b>${st.name}</b></td>
+      <td>${r ? r.benar.length : '-'}</td><td>${r ? r.salah.length : '-'}</td><td>${r ? r.kosong.length : '-'}</td>
+      <td><b>${r ? fmtScore(score) : '-'}</b></td>
+      <td><div class="bar"><div class="bar-fill" style="width:${score}%;background:${score >= 70 ? 'var(--green)' : score >= 50 ? 'var(--amber)' : 'var(--red)'}"></div></div></td>
+      <td><button type="button" class="btn btn-outline" style="padding:7px 14px;font-size:.85rem" data-act="viewStu" data-i="${i}" ${r ? '' : 'disabled'}>Analisis</button></td>
+    </tr>`;
+  }).join('');
+  const scores = S.students.filter(x => x.result).map(x => x.result.score);
+  const avg = scores.length ? scores.reduce((a,b)=>a+b,0)/scores.length : 0;
+
+  $('#recap-body').innerHTML = `
+    <div class="cover-hero" style="padding:22px">
+      <div class="kicker">Latihan Selesai 🎉</div>
+      <h1 style="font-size:clamp(1.2rem,4vw,1.7rem)">Rekap Hasil Semua Siswa</h1>
+      <p class="sub">Materi: Luas dan Keliling Bangun Datar — Paket 2 • ${N_TOTAL} soal • waktu ${S.durationMin} menit/siswa</p>
+    </div>
+    <div class="card">
+      <div class="table-scroll">
+        <table class="tb">
+          <tr><th>No</th><th>Nama Siswa</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Skor</th><th>Grafik</th><th>Detail</th></tr>
+          ${rows}
+        </table>
+      </div>
+      ${scores.length > 1 ? `<p style="margin-top:12px;font-size:.92rem;color:var(--mut)">Rata-rata skor: <b>${fmtScore(avg)}</b> • Tertinggi: <b>${fmtScore(Math.max(...scores))}</b></p>` : ''}
+      <p class="hint" style="color:var(--mut);font-size:.82rem;margin-top:6px">Baris kuning = skor tertinggi. Klik <b>Analisis</b> untuk membuka rincian dan pembahasan per siswa.</p>
+    </div>
+    <div class="card actrow">
+      <button type="button" class="btn btn-ghost" data-act="restart">🔄 Mulai Sesi Baru</button>
+    </div>`;
+}
+
+/* ================= EVENT DELEGATION ================= */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const act = el.dataset.act;
+  switch(act){
+    case 'stuMinus': stuCount = Math.max(1, stuCount - 1); renderNameInputs(); break;
+    case 'stuPlus':  stuCount = Math.min(4, stuCount + 1); renderNameInputs(); break;
+    case 'preset':   $('#dur-input').value = el.dataset.min; updatePresetChips(); break;
+    case 'start':    startSession(); break;
+    case 'resume': {
+      if(!savedS) return;
+      S = savedS; savedS = null; saveSession();
+      if(S.phase === 'quiz'){ showScreen('quiz'); renderQuiz(); startTimer(); }
+      else if(S.phase === 'analysis'){ showScreen('analysis'); renderAnalysis(); }
+      else if(S.phase === 'review'){ showScreen('review'); renderReview(); }
+      else if(S.phase === 'recap'){ showScreen('recap'); renderRecap(); }
+      window.scrollTo(0, 0);
+      break;
+    }
+    case 'discard':  clearSession(); savedS = null; renderCover(); toast('Sesi lama dihapus. Silakan mulai baru.'); break;
+    case 'pickPG':   pickPG(Number(el.dataset.i)); break;
+    case 'pickBS':   pickBS(Number(el.dataset.i), el.dataset.v); break;
+    case 'pickPGK':  pickPGK(Number(el.dataset.i)); break;
+    case 'prev':     moveQ(-1); break;
+    case 'next':     moveQ(1); break;
+    case 'jump':     jumpQ(Number(el.dataset.n)); break;
+    case 'saveAns':  saveAnsBtn(); break;
+    case 'endExam':  endExamBtn(); break;
+    case 'plusMinute': plusMinute(); break;
+    case 'nextStu': {
+      S.cur++; const st = S.students[S.cur];
+      st.answers = {}; S.remaining = S.durationMin * 60; S.elapsed = 0; S.q = 1; S.phase = 'quiz';
+      saveSession(); showScreen('quiz'); renderQuiz(); startTimer(); window.scrollTo(0, 0);
+      toast('🎯 Giliran ' + st.name + '!');
+      break;
+    }
+    case 'goRecap':  S.phase = 'recap'; saveSession(); renderRecap(); window.scrollTo(0, 0); break;
+    case 'revQ':     openReview(Number(el.dataset.n)); break;
+    case 'revPrev':  moveReview(-1); break;
+    case 'revNext':  moveReview(1); break;
+    case 'backAnal': backToAnalysis(); break;
+    case 'viewStu':  S.cur = Number(el.dataset.i); S.phase = 'analysis'; saveSession(); showScreen('analysis'); renderAnalysis(); window.scrollTo(0, 0); break;
+    case 'restart':
+      showModal({
+        title:'🔄 Mulai Sesi Baru?',
+        body:'<p>Semua data sesi ini (nama, jawaban, skor) akan dihapus dari perangkat.</p>',
+        buttons:[{ t:'Batal', c:'btn-ghost' }, { t:'Ya, Hapus & Mulai', c:'btn-danger', fn:() => { clearSession(); S = null; savedS = null; showScreen('cover'); renderCover(); window.scrollTo(0, 0); } }]
+      });
+      break;
+  }
+});
+$('#modal-back').addEventListener('click', e => {
+  if(e.target === $('#modal-back') && !$('#modal-box').dataset.lock) hideModal();
+});
+document.addEventListener('keydown', e => {
+  if(!S) return;
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if(S.phase === 'quiz' && $('#screen-quiz').classList.contains('hidden') === false){
+    if(e.key === 'ArrowLeft') moveQ(-1);
+    if(e.key === 'ArrowRight') moveQ(1);
+  }
+});
+window.addEventListener('beforeunload', e => {
+  if(S && S.phase === 'quiz'){ e.preventDefault(); e.returnValue = ''; }
+});
+
+/* ================= BOOT ================= */
+(function(){
+  try{
+    const raw = localStorage.getItem(SKEY);
+    if(raw){
+      const s = JSON.parse(raw);
+      if(s && s.v === 1 && Array.isArray(s.students) && s.students.length) savedS = s;
+    }
+  }catch(e){ savedS = null; }
+  renderCover();
+  updatePresetChips();
+  $('#dur-input').addEventListener('input', updatePresetChips);
+})();
+</script>
+</body>
+</html>
